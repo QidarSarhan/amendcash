@@ -1,0 +1,2 @@
+entity_id,invoice_id,currency,open_amount,expected_receipt_date
+synthetic-quill-lantern-works,INV-104,USD,12000.00,2027-05-20

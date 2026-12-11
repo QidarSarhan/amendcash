@@ -1,0 +1,6 @@
+interface:
+  display_name: "AmendCash"
+  short_description: "Trace an amended payment term to expected cash"
+  default_prompt: "Use $amendcash to walk through the fictional payment amendment."
+policy:
+  allow_implicit_invocation: false

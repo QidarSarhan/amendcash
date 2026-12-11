@@ -1,0 +1,23 @@
+{
+  "name": "amendcash",
+  "display_name": "AmendCash",
+  "short_description": "Trace an amended payment term to expected cash",
+  "default_prompt": "Use $amendcash to walk through the fictional payment amendment.",
+  "allow_implicit_invocation": false,
+  "keywords": ["contracts", "invoices", "cash-scenarios"],
+  "repo": "QidarSarhan/amendcash",
+  "facts": {
+    "scripts": {"value": 1, "label": "standard-library script"},
+    "dependencies": {"value": 0, "label": "third-party runtime dependencies"}
+  },
+  "pipeline": [
+    {"title": "Confirm terms", "detail": "Record the applicable amendment and expected receipt dates."},
+    {"title": "Match the invoice", "detail": "Check the exact invoice and its inclusion in the baseline."},
+    {"title": "Review monthly cash", "detail": "Review the scenario and the cited source locations."}
+  ],
+  "limits": [
+    "One entity, one open invoice movement and USD per case.",
+    "No legal, tax or audit advice.",
+    "Host compatibility and installed demo timing are UNPROVEN."
+  ]
+}

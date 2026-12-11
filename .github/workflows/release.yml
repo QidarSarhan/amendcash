@@ -1,0 +1,69 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Check tag and build archive
+        run: python -I tools/build.py --check --expect-tag "$GITHUB_REF_NAME" --dist
+      - name: Verify release files
+        run: |
+          python -I - "$GITHUB_REF_NAME" <<'PY'
+          import hashlib
+          import re
+          import sys
+          import zipfile
+          from pathlib import Path
+
+          tag = sys.argv[1]
+          if not re.fullmatch(r"v(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){2}", tag):
+              raise SystemExit("Invalid release tag")
+
+          archive_path = Path("dist") / f"amendcash-{tag}.zip"
+          expected_checksum = (
+              f"{hashlib.sha256(archive_path.read_bytes()).hexdigest()}  {archive_path.name}\n"
+          ).encode("ascii")
+          if (archive_path.parent / "SHA256SUMS").read_bytes() != expected_checksum:
+              raise SystemExit("Release checksum mismatch")
+
+          skill = "skills/amendcash"
+          expected_members = sorted([
+              "LICENSE", "README.md", "SECURITY.md", "plugin.json",
+              f"{skill}/SKILL.md",
+              f"{skill}/agents/openai.yaml",
+              f"{skill}/examples/demo/amendment.txt",
+              f"{skill}/examples/demo/case.json",
+              f"{skill}/examples/demo/cash-plan.csv",
+              f"{skill}/examples/demo/invoices.csv",
+              f"{skill}/references/formats.md",
+              f"{skill}/references/limits.md",
+              f"{skill}/scripts/amendcash.py",
+          ])
+          with zipfile.ZipFile(archive_path) as archive:
+              if archive.namelist() != expected_members or archive.testzip() is not None:
+                  raise SystemExit("Unexpected or corrupt release archive members")
+          PY
+      - name: Publish release with checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" \
+            "dist/amendcash-$GITHUB_REF_NAME.zip" dist/SHA256SUMS

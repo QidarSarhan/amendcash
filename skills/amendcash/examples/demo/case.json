@@ -1,0 +1,23 @@
+{
+    "schema_version":  1,
+    "entity_id":  "synthetic-quill-lantern-works",
+    "jurisdiction":  "Fictional jurisdiction (synthetic demo)",
+    "currency":  "USD",
+    "invoice_id":  "INV-104",
+    "amendment_version":  "v1",
+    "clause_label":  "§2",
+    "amendment_line_range":  [
+                                 2,
+                                 2
+                             ],
+    "baseline_expected_collection_date":  "2027-05-20",
+    "revised_expected_collection_date":  "2027-06-20",
+    "review_state":  "confirmed",
+    "acknowledges_one_applicable_amendment":  true,
+    "acknowledges_receipt_in_baseline":  true,
+    "source_sha256":  {
+                          "amendment.txt":  "3fe3e0382bdc0726100a78c0410471ab773e3e88531908dcfe313e8b0962c82c",
+                          "invoices.csv":  "f4b8acd1606bd40d9778bbece46d937136676b097834024e5eedcf18d68516ed",
+                          "cash-plan.csv":  "5538d4ca9ee3853a3db91c0df843730ce16d3e99acfc893020fa6d5415af9e84"
+                      }
+}

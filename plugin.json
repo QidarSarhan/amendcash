@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "amendcash",
+  "version": "0.1.0",
+  "description": "Trace a human-confirmed amended payment term to one open invoice and monthly expected cash, or walk through the fictional sample.",
+  "license": "Apache-2.0",
+  "keywords": [
+    "contracts",
+    "invoices",
+    "cash-scenarios"
+  ]
+}

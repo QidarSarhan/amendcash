@@ -1,0 +1,3 @@
+entity_id,month,currency,baseline_closing_cash,receipt_invoice_id,baseline_receipt_amount
+synthetic-quill-lantern-works,2027-05,USD,18000.00,INV-104,12000.00
+synthetic-quill-lantern-works,2027-06,USD,18000.00,,0.00
