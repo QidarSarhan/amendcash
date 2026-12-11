@@ -94,7 +94,12 @@ def _read_posix(parent):
             directory = os.open(part, directory_flags, dir_fd=directory)
             stack.callback(os.close, directory)
         bundle = {}
+        # Case-insensitive filesystems resolve a wrong-case name to the file;
+        # require the exact directory entry so the fixed names stay exact.
+        entries = set(os.listdir(directory))
         for name in BUNDLE_FILES:
+            if name not in entries:
+                raise BundleError("Unable to read the case bundle.")
             if not stat.S_ISREG(os.stat(name, dir_fd=directory,
                                         follow_symlinks=False).st_mode):
                 raise BundleError("Bundle inputs must be regular files.")
