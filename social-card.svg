@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">AmendCash</title>
+<desc id="desc">Trace an amended payment term to expected cash.</desc>
+<rect width="1200" height="630" fill="#EDF3F7"/>
+<path d="M68 155H1132M68 514H1132" stroke="#637D93" stroke-width="2"/>
+<g font-family="system-ui, sans-serif" fill="#142436">
+  <text x="68" y="112" font-size="36" font-weight="700">AmendCash</text>
+  <text x="68" y="276" font-size="60" font-weight="700">Trace an amended</text>
+  <text x="68" y="352" font-size="60" font-weight="700">payment term to</text>
+  <text x="68" y="428" fill="#184B77" font-size="60" font-weight="700">expected cash</text>
+  <text x="68" y="568" fill="#43576C" font-size="24">0.1.0</text>
+</g>
+<g transform="translate(796 175) scale(19)"><rect width="16" height="16" rx="3" fill="#184B77"/><path d="M3 4h5v6h4M10 8l2 2-2 2" fill="none" stroke="#FFFFFF" stroke-width="2"/></g>
+</svg>
