@@ -1,6 +1,7 @@
 """Synthetic integration tests for the cash trace command-line interface."""
 
 import hashlib
+import io
 import json
 import shutil
 import subprocess
@@ -194,6 +195,8 @@ class CliTests(unittest.TestCase):
 
     def test_report_flush_failure_returns_io_error(self):
         output = Mock()
+        output.fileno.side_effect = io.UnsupportedOperation
+        output.isatty.return_value = False
         output.flush.side_effect = OSError("disk full")
         with patch.object(sys, "stdout", output), patch.object(sys, "stderr") as error:
             self.assertEqual(trace.main(["demo"]), 2)
