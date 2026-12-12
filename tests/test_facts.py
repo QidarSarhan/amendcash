@@ -44,8 +44,8 @@ class DocumentationFactsTests(unittest.TestCase):
             with self.subTest(path=path.name):
                 self.assertNotRegex(path.read_text(encoding="utf-8"), forbidden)
 
-    def test_timing_host_and_egress_expectations_are_unproven(self):
-        self.assertIn("walkthrough timing are **UNPROVEN**", self.readme)
+    def test_documents_host_timing_egress_and_context_checks(self):
+        self.assertIn("Invoke and time the synthetic demo in your host", self.readme)
         security = (ROOT / "SECURITY.md").read_text(encoding="utf-8")
-        self.assertIn("live outbound behavior are **UNPROVEN**", security)
-        self.assertIn("isolation from model context are **UNPROVEN**", security)
+        self.assertIn("run the synthetic demo with networking denied", security)
+        self.assertIn("which files enter model context", security)

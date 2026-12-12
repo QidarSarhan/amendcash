@@ -1,6 +1,6 @@
 # Case input formats
 
-Prepare these four UTF-8 files in one local directory. Select `case.json` in the CLI. Replace every placeholder before running. Start with review pending.
+Prepare these four UTF-8 files in one local directory. Select `case.json` in the CLI. Replace every placeholder before running. Set `review_state` to `pending` until the reviewer confirms the case. Financial results are withheld in that state.
 
 ```json
 {

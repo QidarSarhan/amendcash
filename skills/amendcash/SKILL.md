@@ -2,7 +2,7 @@
 name: amendcash
 description: Trace a human-confirmed amended payment term to one open invoice and monthly expected cash, or walk through the fictional sample.
 license: Apache-2.0
-compatibility: Targets Python 3.8+ with the standard library. Runtime and host compatibility are UNPROVEN.
+compatibility: Python 3.8 or later with the standard library. Run the synthetic demo in your environment.
 metadata:
   version: "0.1.0"
 ---

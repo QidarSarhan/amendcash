@@ -183,8 +183,23 @@ def generated(root, skill, product):
         START,
         "## Install",
         "",
-        f"Extract `{archive_name(skill['version'])}` and use `{SKILL}/` as the standalone skill directory. "
-        f"Explicitly invoke `${NAME}` in the host. Host installation and discovery are **UNPROVEN**.",
+        f"Extract `{archive_name(skill['version'])}` and use `{SKILL}/` as the standalone skill directory."
+        "",
+        "For Claude, repackage the standalone skill folder as the ZIP root before uploading.",
+        "",
+        "Copy the full `skills/amendcash/` directory from the checkout to the matching project location. Each path below ends at the installed skill directory.",
+        "",
+        "| Host | Project location |",
+        "| --- | --- |",
+        "| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/amendcash/` |",
+        "| [Codex](https://learn.chatgpt.com/docs/build-skills) | `.agents/skills/amendcash/` |",
+        "| [Gemini CLI](https://geminicli.com/docs/cli/skills/) | `.gemini/skills/amendcash/` |",
+        "| [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills) | `.github/skills/amendcash/` |",
+        "| [Cursor](https://cursor.com/docs/context/skills) | `.cursor/skills/amendcash/` |",
+        "| [OpenCode](https://opencode.ai/docs/skills/) | `.opencode/skills/amendcash/` |",
+        "| [Claude](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) | In Customize > Skills, upload a ZIP with `amendcash/` at the archive root and `amendcash/SKILL.md` inside it. |",
+        "",
+        "Ask the host to use amendcash explicitly. Check discovery with a synthetic example before supplying your own inputs. CI covers the terminal workflow and package checks.",
         END,
     ))
     readme = readme[:readme.index(START)] + install + readme[readme.index(END) + len(END):]

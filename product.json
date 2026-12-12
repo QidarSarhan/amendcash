@@ -18,6 +18,6 @@
   "limits": [
     "One entity, one open invoice movement and USD per case.",
     "No legal, tax or audit advice.",
-    "Host compatibility and installed demo timing are UNPROVEN."
+    "Use the synthetic demo to check installed invocation and measure walkthrough time in your host."
   ]
 }
