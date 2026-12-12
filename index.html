@@ -5,401 +5,114 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AmendCash · Trace an amended payment term to expected cash</title>
 <meta name="description" content="Trace one amended payment term to one open invoice and its effect on monthly expected cash in USD.">
-<link rel="canonical" href="https://qidarsarhan.github.io/amendcash/">
-<link rel="alternate" hreflang="en" href="https://qidarsarhan.github.io/amendcash/">
-<link rel="alternate" hreflang="ar" href="https://qidarsarhan.github.io/amendcash/ar/">
-<link rel="alternate" hreflang="x-default" href="https://qidarsarhan.github.io/amendcash/">
+
+
+
+
 <meta property="og:title" content="AmendCash · Trace an amended payment term to expected cash">
 <meta property="og:description" content="Trace one amended payment term to one open invoice and its effect on monthly expected cash in USD.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://qidarsarhan.github.io/amendcash/">
-<meta property="og:image" content="https://qidarsarhan.github.io/amendcash/og.png">
+
+
 <meta property="og:image:alt" content="AmendCash">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
+
+
+
+
+
+
+
+<link rel="stylesheet" href="identity.css">
+<link rel="canonical" href="https://qidarsarhan.github.io/amendcash/">
+<meta property="og:url" content="https://qidarsarhan.github.io/amendcash/">
+<link rel="alternate" hreflang="en" href="https://qidarsarhan.github.io/amendcash/">
+<link rel="alternate" hreflang="ar" href="https://qidarsarhan.github.io/amendcash/ar/">
+<link rel="alternate" hreflang="x-default" href="https://qidarsarhan.github.io/amendcash/">
+<meta property="og:image" content="https://qidarsarhan.github.io/amendcash/social-card.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://qidarsarhan.github.io/amendcash/social-card.svg">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a><header class="mast"><nav class="wrap" aria-label="Main navigation"><a class="brand" href="index.html"><img src="logo.svg" alt="AmendCash" width="360" height="88"></a><div class="links"><a href="#demo">Walkthrough</a><a href="#blue-ocean">Strategy</a><a href="play/index.html">Arcade</a><a href="ar/index.html" hreflang="ar" lang="ar">العربية</a></div></nav></header><main id="main" class="wrap" tabindex="-1"><header class="hero"><div><p class="eyebrow">Synthetic walkthrough · expected output</p><h1>One amended term can change the month.</h1><p class="lead">Follow one confirmed payment amendment through an open invoice to expected monthly cash.</p><a class="button primary" href="#demo">Trace the receipt</a></div><div class="ledger-hero"><div><p class="receipt-label"><bdi dir="ltr">INV-104 · USD 12,000</bdi></p><div class="table-scroll" tabindex="0" role="region" aria-labelledby="table-caption-1"><table class="cash-ledger"><caption id="table-caption-1">Expected closing cash (USD)</caption><thead><tr><th scope="col">Timing</th><th scope="col">May 2027</th><th scope="col">June 2027</th></tr></thead><tbody><tr><th scope="row">Baseline</th><td><bdi dir="ltr">18,000</bdi></td><td><bdi dir="ltr">18,000</bdi></td></tr><tr><th scope="row">Amended</th><td><bdi dir="ltr">6,000</bdi></td><td><bdi dir="ltr">18,000</bdi></td></tr></tbody></table></div></div><figure class="scene"><svg viewBox="0 0 576 312" aria-hidden="true" focusable="false">
+<path d="M24 83h528M24 243h528M288 35v244" fill="none" stroke="var(--ink)" stroke-width="3"/><g fill="var(--ink)" font-family="var(--data)" font-size="25" font-weight="700"><text x="49" y="63">MAY 2027</text><text x="313" y="63">JUN 2027</text></g><path d="M49 118h181l32 31v54H49Z" fill="none" stroke="var(--primary)" stroke-width="3" stroke-dasharray="6 5"/><g class="receipt" transform="translate(264 0)"><path d="M49 118h181l32 31v54H49Z" fill="var(--accent)"/><g fill="var(--paper)" font-family="var(--data)" font-size="20" font-weight="700"><text x="66" y="152">INV-104</text><text x="66" y="183">USD 12,000</text></g></g><path class="finish" d="M313 255h213m-213 9h213" fill="none" stroke="var(--primary)" stroke-width="3"/>
+</svg><figcaption>The outline preserves the original May slot as the receipt moves into June.</figcaption><button class="replay" type="button" hidden>Replay illustration</button></figure></div></header><section id="demo" aria-labelledby="demo-title"><p class="eyebrow">Synthetic walkthrough · expected output</p><h2 id="demo-title">Follow the receipt into June</h2><p>The operator confirms that the amendment moves the receipt from May to June. The May baseline already includes the receipt.</p><p><bdi dir="ltr">INV-104 · USD 12,000</bdi></p><p><bdi dir="ltr">2027-05-20 → 2027-06-20</bdi></p><div class="v5-controls" hidden><button id="apply" class="primary" type="button">Apply fictional timing change</button><button id="pending" type="button">Check an unconfirmed case</button></div><p id="demo-status" role="status"></p><p id="ready-note" hidden>Review the sample, compare the balances, then inspect the evidence.</p><div class="demo-result" id="cash-outcome"><div class="table-scroll" tabindex="0" role="region" aria-labelledby="table-caption-2"><table class="cash-ledger"><caption id="table-caption-2">Expected closing cash (USD)</caption><thead><tr><th scope="col">Timing</th><th scope="col">May 2027</th><th scope="col">June 2027</th></tr></thead><tbody><tr><th scope="row">Baseline</th><td><bdi dir="ltr">18,000</bdi></td><td><bdi dir="ltr">18,000</bdi></td></tr><tr><th scope="row">May change carried forward</th><td><bdi dir="ltr">−12,000</bdi></td><td><bdi dir="ltr">−12,000</bdi></td></tr><tr><th scope="row">June receipt</th><td><bdi dir="ltr">0</bdi></td><td><bdi dir="ltr">+12,000</bdi></td></tr><tr><th scope="row">Amended</th><td><bdi dir="ltr">6,000</bdi></td><td><bdi dir="ltr">18,000</bdi></td></tr></tbody></table></div><p>Ask the finance owner to review the May spending plan.</p><details><summary>Why does June close at USD 18,000?</summary><div class="evidence-pair"><div><strong>May carry</strong><p>The May row of <bdi dir="ltr">cash-plan.csv</bdi> includes the receipt. Subtract USD 12,000 in May and carry that change into June.</p></div><div><strong>June receipt</strong><p>The June row has no baseline receipt. Post USD 12,000 there after applying the May carry.</p></div></div><p>Evidence trail · <bdi dir="ltr">amendment.txt:2 (§2) → invoices.csv:2 (INV-104) → cash-plan.csv:2–3</bdi></p></details></div></section><section id="checklist" aria-labelledby="check-title"><h2 id="check-title">Amendment review checklist</h2><fieldset><legend>Review steps</legend><label class="check-row"><input type="checkbox"><span>Confirm the amendment, applicability and dates.</span></label><label class="check-row"><input type="checkbox"><span>Match one open invoice and its USD amount.</span></label><label class="check-row"><input type="checkbox"><span>Check whether the baseline already includes the receipt.</span></label><label class="check-row"><input type="checkbox"><span>Ask the finance owner to review the affected spending plan.</span></label></fieldset><div id="card-tools" hidden><h3>Practice sample</h3><p>Use fictional details. Saving is optional and stays on this device. Clear any field to omit it from the card.</p><div class="practice-fields"><label>Made-up invoice label<input type="text" dir="auto" maxlength="100" autocomplete="off"></label><label>Original sample date<input type="text" dir="auto" maxlength="100" autocomplete="off"></label><label>Revised sample date<input type="text" dir="auto" maxlength="100" autocomplete="off"></label></div><label>Plain-text card preview<textarea id="card-preview" readonly></textarea></label><p class="button-row"><button type="button" id="save-card">Save on this device</button><button type="button" id="delete-card">Delete saved card</button><button type="button" id="export-card">Download text card</button></p><p id="card-status" role="status"></p></div><a class="button" href="walkthrough.html" download>Download offline walkthrough</a></section><section id="strategy" class="v5-panel"><h2>Where it fits</h2><div class="v5-grid"><article><h3>Who it serves</h3><p>For finance operators who maintain a monthly cash plan and need to explain one amended invoice receipt.</p></article><article><h3>The job to do</h3><p>A changed term leaves the amendment, invoice and cash forecast to reconcile by hand before a spending decision.</p></article><article><h3>When to use it</h3><p>As soon as receipt timing changes, the earlier month’s spending plan may need review.</p></article><article><h3>Alternatives</h3><p>The portfolio study uses a PDF-and-spreadsheet workflow as its baseline. AmendCash produces a trace from the confirmed term and invoice to the supplied cash-plan rows. Comparative speed and accuracy are UNPROVEN.</p></article></div></section>
+<aside class="v5-panel" aria-labelledby="chain-title"><h2 id="chain-title">Workflow with MirroredRelease</h2><p>When handing off an AmendCash evidence report, use MirroredRelease to check that the finance review copy matches the staged original. <a href="#report-handoff">See the report handoff</a></p></aside>
+<section id="blue-ocean" lang="en" dir="ltr" aria-labelledby="blue-ocean-title">
 <style>
-:root { --ground:#EDF3F7; --paper:#FFFFFF; --ink:#142436; --muted:#43576C; --accent:#184B77; --line:#637D93; color-scheme:light; font-family:system-ui,sans-serif; }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--ground); color:var(--ink); line-height:1.6; }
-a { color:var(--accent); text-underline-offset:.2em; }
-:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
-.skip { position:absolute; inset-inline-start:1rem; inset-block-start:1rem; z-index:2; background:var(--paper); padding:.6rem 1rem; }
-.skip:not(:focus) { clip-path:inset(50%); }
-.wrap { width:min(68rem, calc(100% - 2rem)); margin-inline:auto; }
-.mast, .native-footer { border-block-end:1px solid var(--line); }
-.mast nav, .links, .brand, .actions, .footer-inner { display:flex; align-items:center; flex-wrap:wrap; gap:.6rem 1.25rem; }
-.mast nav, .footer-inner { justify-content:space-between; padding-block:.9rem; }
-.brand { gap:.55rem; font-weight:750; color:var(--ink); text-decoration:none; }
-.hero { padding-block:clamp(2.25rem,7vw,6rem); }
-.eyebrow { color:var(--accent); font-weight:700; margin:0 0 .55rem; }
-h1,h2,h3 { line-height:1.2; margin:0 0 .7rem; }
-h1 { max-width:17ch; font-size:clamp(2.4rem,6vw,5rem); }
-:lang(ar) h1 { max-width:20ch; font-size:clamp(2.2rem,5.4vw,4.55rem); line-height:1.3; }
-h2 { font-size:clamp(1.5rem,3vw,2.35rem); }
-h3 { font-size:1.05rem; }
-p { margin:0 0 .85rem; }
-.lead { color:var(--muted); max-width:58ch; font-size:1.13rem; }
-.button { display:inline-block; padding:.6rem .95rem; border-radius:.25rem; font-weight:700; }
-.primary { background:var(--accent); color:var(--paper); text-decoration:none; }
-.demo { background:var(--paper); border:1px solid var(--line); border-block-start:5px solid var(--accent); border-radius:.4rem; padding:clamp(1rem,4vw,2.5rem); }
-.months { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-block:1.25rem; }
-.month { background:var(--ground); border:1px solid var(--line); border-radius:.25rem; padding:1rem; }
-.month p { margin:0; }
-.amount { display:block; color:var(--accent); font-size:clamp(1.12rem,2.5vw,1.65rem); font-weight:750; font-variant-numeric:tabular-nums; }
-.guide { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:1rem 2rem; border-block-start:1px solid var(--line); padding-block:1.7rem; }
-.demo + .guide { margin-block-start:2rem; }
-.workflow { padding-inline-start:1.4rem; margin:0 0 1rem; }
-pre { margin:0 0 .85rem; padding:.7rem; background:var(--paper); border-inline-start:3px solid var(--accent); white-space:pre-wrap; overflow-wrap:anywhere; text-align:left; }
-code { font-family:ui-monospace,Consolas,monospace; }
-.native-footer { border-block-start:1px solid var(--line); color:var(--muted); }
-@media (max-width:36rem) { .months,.guide { grid-template-columns:1fr; } }
+#blue-ocean { color:var(--blue-ocean-text,inherit); padding-block:clamp(1.5rem,4vw,3rem); text-align:start; }
+#blue-ocean :where(h2,h3,h4,p,figure,dl) { margin-block:0 .75rem; }
+#blue-ocean :where(h3) { margin-block-start:1.5rem; }
+#blue-ocean .bo-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:.75rem; }
+#blue-ocean .bo-card { border:1px solid var(--blue-ocean-border,currentColor); border-radius:var(--radius-feature); padding:1rem; }
+#blue-ocean ul { margin-block:0; padding-inline-start:1.25rem; }
+#blue-ocean li + li { margin-block-start:.4rem; }
+#blue-ocean .bo-chart { display:block; inline-size:min(100%,44rem); block-size:auto; margin-inline:auto; }
+#blue-ocean .bo-gridline { stroke:currentColor; opacity:.25; }
+#blue-ocean .bo-series { fill:none; stroke:currentColor; stroke-width:2; }
+#blue-ocean .bo-s0 { stroke-width:3; }
+#blue-ocean .bo-s1 { stroke-dasharray:8 4; }
+#blue-ocean .bo-s2 { stroke-dasharray:2 4; }
+#blue-ocean .bo-s3 { stroke-dasharray:10 4 2 4; }
+#blue-ocean .bo-key { display:inline-block; inline-size:2rem; block-size:.7rem; vertical-align:middle; margin-inline-end:.3rem; overflow:visible; }
+#blue-ocean .bo-table { overflow-x:auto; }
+#blue-ocean table { inline-size:100%; border-collapse:collapse; font-size:.95em; }
+#blue-ocean :where(th,td) { text-align:start; padding:.5rem; border-block-end:1px solid var(--blue-ocean-border,currentColor); }
+#blue-ocean caption { text-align:start; padding-block:.5rem; }
+#blue-ocean dt { font-weight:700; }
+#blue-ocean dd { margin:0 0 .5rem; }
+#blue-ocean .bo-accent { box-shadow:inset 0 -2px var(--accent,currentColor); }
 </style>
-<style data-community-style>
-:root {
-      --c1: #38bdf8; /* Primary brand accent (Sky 400 - contrast ~11:1 on #0b0f17) */
-      --c2: #34d399; /* Secondary brand accent (Emerald 400 - contrast ~11.2:1 on #0b0f17) */
-      --bg: #0b0f17; /* Required dark background */
-      --surface: #121824; /* Elevated card surface */
-      --surface-hover: #192233; /* Surface hover background */
-      --border: rgba(255, 255, 255, 0.08);
-      --border-hover: rgba(56, 189, 248, 0.35);
-      --text-primary: #f8fafc; /* Luminance 0.95 - contrast > 18:1 on #0b0f17 */
-      --text-secondary: #e2e8f0; /* Contrast > 14:1 on #0b0f17 */
-      --text-muted: #94a3b8; /* Contrast > 6.5:1 on #0b0f17 and > 5.5:1 on card */
-      --warning-bg: rgba(245, 158, 11, 0.12);
-      --warning-border: rgba(245, 158, 11, 0.3);
-      --warning-text: #fcd34d; /* Contrast > 13:1 on #0b0f17 and warning bg */
-      --focus-ring: #34d399;
-      --radius-lg: 1rem;
-      --radius-md: 0.625rem;
-      --radius-sm: 0.375rem;
-    }
+<h2 id="blue-ocean-title"><span class="bo-accent">Evidence Gates for AI-assisted work</span></h2>
+<p>Before changing the spending plan, AmendCash traces one confirmed payment amendment through one open invoice to expected monthly cash in USD. The evidence report records the review state, source locations and a digest. Unconfirmed cases needing review yield no financial results.</p>
+<h3>Four Actions</h3>
+<div class="bo-grid">
+  <div class="bo-card"><h4>Eliminate</h4><ul><li>Use a case bundle for the trace and keep the ledger in place.</li><li>Keep transaction execution out of the cash scenario.</li></ul></div>
+  <div class="bo-card"><h4>Reduce</h4><ul><li>Limit the case to one open invoice and a confirmed receipt timing.</li><li>Use references to the clause and rows to narrow the source review.</li></ul></div>
+  <div class="bo-card"><h4>Raise</h4><ul><li>Have the user confirm dates and whether the baseline already includes the receipt.</li><li>Withhold financial results when the case needs review.</li></ul></div>
+  <div class="bo-card"><h4>Create</h4><ul><li>Show the receipt movement and its effect on expected monthly closing cash.</li><li>Produce an evidence report with the clause, invoice row and affected cash-plan rows.</li></ul></div>
+</div>
+<h3>Strategy Canvas</h3>
+<figure>
+  <figcaption>Scores are the team’s judgment (UNPROVEN) about workflow emphasis. 1 = low, 2 = medium, 3 = high. Gaps mean the sources do not support a rating.</figcaption>
+  <svg class="bo-chart" viewBox="0 0 650 205" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <g fill="currentColor" text-anchor="middle" font-size="17"><line class="bo-gridline" x1="35" y1="156" x2="615" y2="156"/><text x="19" y="161">1</text><line class="bo-gridline" x1="35" y1="96" x2="615" y2="96"/><text x="19" y="101">2</text><line class="bo-gridline" x1="35" y1="36" x2="615" y2="36"/><text x="19" y="41">3</text><text x="50" y="191">1</text><text x="160" y="191">2</text><text x="270" y="191">3</text><text x="380" y="191">4</text><text x="490" y="191">5</text><text x="600" y="191">6</text><line class="bo-series bo-s0" x1="43" y1="156" x2="153" y2="96"/><circle cx="43" cy="156" r="4" fill="currentColor"/><line class="bo-series bo-s0" x1="153" y1="96" x2="263" y2="156"/><circle cx="153" cy="96" r="4" fill="currentColor"/><line class="bo-series bo-s0" x1="263" y1="156" x2="373" y2="36"/><circle cx="263" cy="156" r="4" fill="currentColor"/><line class="bo-series bo-s0" x1="373" y1="36" x2="483" y2="36"/><circle cx="373" cy="36" r="4" fill="currentColor"/><line class="bo-series bo-s0" x1="483" y1="36" x2="593" y2="36"/><circle cx="483" cy="36" r="4" fill="currentColor"/><circle cx="593" cy="36" r="4" fill="currentColor"/><line class="bo-series bo-s1" x1="50" y1="36" x2="160" y2="96"/><rect x="45" y="31" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"/><rect x="155" y="91" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M167 29l6 7-6 7-6-7Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M278 41l6-11 6 11Z" fill="none" stroke="currentColor" stroke-width="2"/></g>
+  </svg>
+  <div class="bo-table" tabindex="0" role="region" aria-labelledby="blue-ocean-scores">
+    <table>
+      <caption id="blue-ocean-scores">Canvas scores by factor</caption>
+      <thead><tr><th scope="col">Competing factor</th><th scope="col"><svg class="bo-key" viewBox="0 0 32 12" aria-hidden="true" focusable="false"><line class="bo-series bo-s0" x1="0" y1="6" x2="32" y2="6"/><circle cx="16" cy="6" r="4" fill="currentColor"/></svg><bdi>AmendCash</bdi></th><th scope="col"><svg class="bo-key" viewBox="0 0 32 12" aria-hidden="true" focusable="false"><line class="bo-series bo-s1" x1="0" y1="6" x2="32" y2="6"/><rect x="11" y="1" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"/></svg><bdi>Xero</bdi></th><th scope="col"><svg class="bo-key" viewBox="0 0 32 12" aria-hidden="true" focusable="false"><line class="bo-series bo-s2" x1="0" y1="6" x2="32" y2="6"/><path d="M16 -1l6 7-6 7-6-7Z" fill="none" stroke="currentColor" stroke-width="2"/></svg><bdi>Float</bdi></th><th scope="col"><svg class="bo-key" viewBox="0 0 32 12" aria-hidden="true" focusable="false"><line class="bo-series bo-s3" x1="0" y1="6" x2="32" y2="6"/><path d="M10 11l6-11 6 11Z" fill="none" stroke="currentColor" stroke-width="2"/></svg><bdi>Contractbook</bdi></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1. Accounting and ledger breadth</th><td>1</td><td>3</td><td>UNPROVEN</td><td>UNPROVEN</td></tr>
+        <tr><th scope="row">2. Cash forecasting scenarios</th><td>2</td><td>2</td><td>3</td><td>UNPROVEN</td></tr>
+        <tr><th scope="row">3. Contract creation and signing</th><td>1</td><td>UNPROVEN</td><td>UNPROVEN</td><td>3</td></tr>
+        <tr><th scope="row">4. Source links for cash review</th><td>3</td><td>UNPROVEN</td><td>UNPROVEN</td><td>UNPROVEN</td></tr>
+        <tr><th scope="row">5. Amendment-to-invoice-to-cash trace</th><td>3</td><td>UNPROVEN</td><td>UNPROVEN</td><td>UNPROVEN</td></tr>
+        <tr><th scope="row">6. Local case files without ledger migration</th><td>3</td><td>UNPROVEN</td><td>UNPROVEN</td><td>UNPROVEN</td></tr>
+      </tbody>
+    </table>
+  </div>
+</figure>
+<h3>Three strategy tests</h3>
+<dl>
+  <dt>Focus</dt><dd>One amended payment term, one open invoice and expected cash in USD.</dd>
+  <dt>Divergence</dt><dd>The cash scenario has a source trail back to the amendment and invoice.</dd>
+  <dt>Compelling tagline</dt><dd>Follow a payment change through to your cash plan.</dd>
+</dl>
+<h3 id="report-handoff">Report handoff to MirroredRelease</h3>
+<p>Save the AmendCash evidence output as a file. Stage the original and review copy at the same relative path in separate local directories. MirroredRelease compares paths, sizes, SHA-256 digests and POSIX permission bits. The finance owner still confirms the inputs and decides whether to change the spending plan.</p>
+<h3>Who is not served</h3>
+<p>Teams seeking payment execution, ledger reconciliation, multi-invoice or multi-currency forecasting, or legal, tax or audit advice.</p>
+</section>
 
-    /* ------------------------------------------------------------
-       Community Section (Logical CSS Properties for LTR & RTL)
-       ------------------------------------------------------------ */
-    #community {
-      inline-size: 100%;
-      max-inline-size: 1100px;
-      margin-inline: auto;
-      padding-block: 2rem;
-    }
-
-    .community-header {
-      text-align: center;
-      margin-block-end: 2.75rem;
-      max-inline-size: 680px;
-      margin-inline: auto;
-    }
-
-    .community-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding-block: 0.25rem;
-      padding-inline: 0.75rem;
-      border-radius: 9999px;
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--c1);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-block-end: 0.875rem;
-      border: 1px solid rgba(56, 189, 248, 0.25);
-    }
-
-    .community-title {
-      font-size: clamp(1.85rem, 3.5vw, 2.5rem);
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.2;
-      margin-block-end: 0.75rem;
-      letter-spacing: -0.02em;
-    }
-
-    .community-subtitle {
-      font-size: 1.0625rem;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
-    /* Two cards side by side, stacked on narrow screens (< 768px) */
-    .community-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-      gap: 1.75rem;
-      align-items: stretch;
-    }
-
-    .community-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 1.75rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
-    }
-
-    .community-card:hover {
-      border-color: var(--border-hover);
-      box-shadow: 0 8px 30px -4px rgba(0, 0, 0, 0.6);
-    }
-
-    .card-head {
-      margin-block-end: 1.5rem;
-    }
-
-    .card-title-row {
-      display: flex;
-      align-items: center;
-      gap: 0.875rem;
-      margin-block-end: 0.75rem;
-    }
-
-    .card-icon {
-      inline-size: 2.75rem;
-      block-size: 2.75rem;
-      border-radius: var(--radius-md);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .card-icon.contribute {
-      background: rgba(56, 189, 248, 0.12);
-      color: var(--c1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-    }
-
-    .card-icon.support {
-      background: rgba(52, 211, 153, 0.12);
-      color: var(--c2);
-      border: 1px solid rgba(52, 211, 153, 0.25);
-    }
-
-    .card-icon svg {
-      inline-size: 1.375rem;
-      block-size: 1.375rem;
-    }
-
-    .card-title {
-      font-size: 1.375rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      letter-spacing: -0.01em;
-    }
-
-    .card-summary {
-      font-size: 0.9375rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-    }
-
-    /* Links List */
-    .community-links {
-      list-style: none; padding: 0; margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 0.625rem;
-    }
-
-    /* Interactive Link Target: 44px minimum touch target size */
-    .community-link-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      min-block-size: 44px;
-      min-inline-size: 44px;
-      padding-block: 0.625rem;
-      padding-inline: 0.875rem;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.9375rem;
-      font-weight: 500;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .community-link-btn:hover {
-      background: var(--surface-hover);
-      border-color: rgba(255, 255, 255, 0.15);
-      color: #ffffff;
-    }
-
-    /* Visible Focus Rings */
-    .community-link-btn:focus-visible {
-      outline: 2px solid var(--focus-ring);
-      outline-offset: 2px;
-      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
-    }
-
-    .link-inner-left {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      flex: 1;
-    }
-
-    .link-symbol {
-      inline-size: 1.25rem;
-      block-size: 1.25rem;
-      flex-shrink: 0;
-      color: var(--c1);
-    }
-
-    .community-card:nth-child(2) .link-symbol {
-      color: var(--c2);
-    }
-
-    .link-text {
-      color: inherit;
-    }
-
-    .link-badge {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-inline-start: auto;
-      padding-inline: 0.5rem;
-      padding-block: 0.125rem;
-      border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .link-chevron {
-      inline-size: 1rem;
-      block-size: 1rem;
-      flex-shrink: 0;
-      opacity: 0.6;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-
-    .community-link-btn:hover .link-chevron {
-      opacity: 1;
-      transform: translate(2px, -2px);
-    }
-
-    [dir="rtl"] .community-link-btn:hover .link-chevron {
-      transform: translate(-2px, -2px) scaleX(-1);
-    }
-
-    [dir="rtl"] .link-chevron {
-      transform: scaleX(-1);
-    }
-
-    /* Crypto Security Warning Box */
-    .crypto-notice {
-      margin-block-start: 1.25rem;
-      padding-block: 0.75rem;
-      padding-inline: 0.875rem;
-      border-radius: var(--radius-md);
-      background: var(--warning-bg);
-      border: 1px solid var(--warning-border);
-      display: flex;
-      align-items: flex-start;
-      gap: 0.625rem;
-      color: var(--warning-text);
-      font-size: 0.8125rem;
-      line-height: 1.45;
-    }
-
-    .crypto-notice svg {
-      inline-size: 1.125rem;
-      block-size: 1.125rem;
-      flex-shrink: 0;
-      margin-block-start: 0.125rem;
-    }
-
-    .crypto-notice strong {
-      font-weight: 700;
-    }
-
-    /* ------------------------------------------------------------
-       Hideable Links via data-empty Attribute
-       Documentation: Adding 'data-empty' or 'data-empty="true"'
-       to an <a> element or its containing <li> hides the link
-       when its placeholder value is unconfigured or empty.
-       ------------------------------------------------------------ */
-    [data-empty],
-    [data-empty="true"],
-    li:has(> [data-empty]),
-    li:has(> [data-empty="true"]) {
-      display: none !important;
-    }
-
-    /* ------------------------------------------------------------
-       Accessibility: prefers-reduced-motion
-       ------------------------------------------------------------ */
-    @media (prefers-reduced-motion: reduce) {
-      }
-</style>
-<style data-mk-mission-style>
-section.mk-mission{inline-size:min(72rem,calc(100% - 3rem));margin:4rem auto 0;padding:2.5rem 0 0;border-block-start:1px solid color-mix(in srgb,currentColor 18%,transparent)}
-.mk-mission .mk-m-tag{font-family:inherit;margin:0 0 1.2rem;font-size:clamp(1.5rem,3.2vw,2.4rem);line-height:1.2;font-weight:800}
-.mk-mission .mk-m-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.5rem 2.5rem}
-.mk-mission h2{font-family:inherit;font-weight:700;margin:0 0 .4rem;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;opacity:.65}
-.mk-mission:lang(ar) h2{letter-spacing:0;text-transform:none;font-size:.9rem}
-.mk-mission p{margin:0;line-height:1.6;opacity:.88}
-.mk-mission .mk-m-vals{margin-block-start:1.5rem;opacity:.7;font-size:.9rem}
-</style>
-<style data-mk>/* OmniMesh motion kit: scroll reveal, 3D tilt, hero intro, scene canvas. No dependencies. */
-.mk-progress{position:fixed;inset-block-start:0;inset-inline-start:0;inline-size:100%;block-size:3px;z-index:60;pointer-events:none;background:var(--mk-c1,#f5a524);transform-origin:0 50%;transform:scaleX(var(--mk-p,0))}
-html[dir=rtl] .mk-progress{transform-origin:100% 50%}
-.mk-scene{position:absolute;inset:0;inline-size:100%;block-size:100%;z-index:-1;pointer-events:none;display:block}
-.mk-scene-fallback{display:block;inline-size:100%;block-size:100%;background:radial-gradient(ellipse at 70% 50%,var(--mk-glow),transparent 55%)}
-.mk-hero{position:relative;isolation:isolate}
-.mk-rv{opacity:0;transform:translate3d(0,14px,0);transition:opacity .4s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.16,1,.3,1);transition-delay:var(--mk-d,0s);will-change:opacity,transform}
-.mk-rv.mk-in{opacity:1;transform:none}
-.mk-tilt.mk-in.mk-done{transition:transform .2s ease-out,box-shadow .25s ease-out,opacity .3s;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0)}
-.mk-tilt.mk-in.mk-done:hover{box-shadow:0 26px 50px -24px var(--mk-glow,rgba(0,0,0,.55))}
-@keyframes mk-rise{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
-.mk-hi{animation:mk-rise .5s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--mk-d,0s)}
-.mk-shine{position:relative;overflow:hidden}
-.mk-shine::after{content:"";position:absolute;inset-block:0;inline-size:40%;inset-inline-start:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:inset-inline-start .7s ease;pointer-events:none}
-.mk-shine:hover::after{inset-inline-start:120%}
-@media (prefers-reduced-motion:reduce){.mk-rv,.mk-hi{opacity:1!important;transform:none!important;animation:none!important;transition:none!important;filter:none!important}.mk-tilt{transform:none!important;transition:none!important}.mk-progress{display:none}.mk-shine::after{display:none}}
-</style>
-<!--mkf--><link rel="stylesheet" href="mkf/features.css"><script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash)document.documentElement.classList.add('mkf-tw')}catch(e){}</script><!--/mkf--></head>
-<body id="top" data-repo-owner="QidarSarhan">
-<a class="skip" href="#main">Skip to content</a>
-<header class="mast">
-  <nav class="wrap" aria-label="Main navigation">
-    <a class="brand" href="#top"><img src="logo.svg" width="32" height="32" alt=""><bdi lang="en">AmendCash</bdi></a>
-    <div class="links"><a href="#demo">Example</a><a href="#limits">Limits</a><a href="ar/index.html" hreflang="ar" lang="ar" dir="rtl">العربية</a></div>
-  </nav>
-</header>
-<main id="main" tabindex="-1" class="wrap">
-  <header class="hero">
-    <h1>Trace an amended payment term to expected cash</h1>
-    <p class="lead">An operational cash scenario based on user-confirmed inputs. Trace one amended payment term to one open invoice and its effect on monthly expected cash in USD.</p>
-    <div class="actions"><a class="button primary" href="#demo">See the example</a><a href="#use">Run the demo</a></div>
-  </header>
-  <div class="content">
-    <section id="demo" class="demo" aria-labelledby="demo-title">
-      <p class="eyebrow">Synthetic example</p>
-      <h2 id="demo-title">Receipt moves from May to June 2027</h2>
-      <p>The fictional example moves the <bdi>USD 12,000</bdi> receipt for <bdi>INV-104</bdi> from May to June 2027.</p>
-      <div class="months">
-        <div class="month"><h3>May closing cash</h3><p>From <bdi>USD 18,000</bdi> to <bdi class="amount">USD 6,000</bdi></p></div>
-        <div class="month"><h3>June closing cash</h3><p><bdi class="amount">USD 18,000</bdi> After carrying forward May’s delta and adding June’s receipt.</p></div>
-      </div>
-      <p>Ask the finance owner to review the May spending plan.</p>
-    </section>
-    <section id="use" class="guide">
+<section id="faq" class="v5-panel"><h2>FAQ</h2><details><summary>Who decides which amendment applies?</summary><p>The operator confirms applicability, dates and baseline inclusion. The excerpt serves as evidence.</p></details><details><summary>Does it read PDFs or post to the ledger?</summary><p>Inputs are prepared manually. PDF extraction, posting, reconciliation and legal, tax or audit advice are outside scope.</p></details></section><section id="use" class="guide">
       <h2>Run the demo</h2>
       <div>
         <p>From the repository root, use the Python 3.8+ standard-library target. On Windows, substitute <bdi><code>py -3 -I</code></bdi> for <bdi><code>python3 -I</code></bdi>.</p>
-        <pre dir="ltr" lang="en"><code>python3 -I skills/amendcash/scripts/amendcash.py demo
+        <pre tabindex="0" dir="ltr" lang="en"><code>python3 -I skills/amendcash/scripts/amendcash.py demo
 python3 -I skills/amendcash/scripts/amendcash.py evidence --demo</code></pre>
         <ol class="workflow">
           <li><strong>Confirm terms.</strong> Record the applicable amendment and expected receipt dates.</li>
@@ -408,376 +121,115 @@ python3 -I skills/amendcash/scripts/amendcash.py evidence --demo</code></pre>
         </ol>
         <p>In a host with the skill enabled, explicitly invoke <bdi><code>$amendcash</code></bdi> for the demo workflow or private-case instructions. Run private cases yourself in your terminal and decide what to share.</p>
       </div>
-    </section>
-    <section id="limits" class="guide">
+    </section><section id="limits" class="guide">
       <h2>Scope and limits</h2>
       <div>
         <p>One entity, one open invoice movement and USD per case. No legal, tax or audit advice.</p>
         <p>Runtime and platform compatibility are <strong>UNPROVEN</strong>. Installed execution and walkthrough timing are <strong>UNPROVEN</strong>. Host compatibility, installation and discovery are <strong>UNPROVEN</strong>.</p>
         
       </div>
-    </section>
-<section id="community" aria-labelledby="community-heading">
-    <div class="community-header">
-      <span class="community-kicker">Get Involved</span>
-      <h2 id="community-heading" class="community-title">Join Our Community</h2>
-      <p class="community-subtitle">Whether you are submitting pull requests, or helping others debug, your participation powers this project.</p>
-    </div>
-
-    <div class="community-grid">
-      <!-- Card 1: Contribute -->
-      <article class="community-card" aria-labelledby="contribute-title">
-        <div class="card-head">
-          <div class="card-title-row">
-            <div class="card-icon contribute" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="18" cy="18" r="3"></circle>
-                <circle cx="6" cy="6" r="3"></circle>
-                <path d="M13 6h3a2 2 0 0 1 2 2v7"></path>
-                <line x1="6" y1="9" x2="6" y2="21"></line>
-              </svg>
-            </div>
-            <h3 id="contribute-title" class="card-title">Contribute</h3>
-          </div>
-          <p class="card-summary">Help shape the codebase, report defects, join technical architectural discussions, or claim your first open issue.</p>
-        </div>
-
-        <ul class="community-links">
-</ul>
-      </article>
-
-      <!-- Card 2: Support -->
-      </div>
-  <style>.community-grid{grid-template-columns:minmax(0,42rem);justify-content:center}</style></section>
-</div>
-</main>
-<section class="mk-mission" data-mk-mission aria-label="Mission">
-<p class="mk-m-tag">Trace an amended payment term to expected cash</p>
-<div class="mk-m-grid"><div><h2>Mission</h2><p>Trace one amended payment term to one open invoice and its effect on monthly expected cash in USD using user-confirmed inputs.</p></div><div><h2>Vision</h2><p>Review the cash scenario and the cited source locations.</p></div></div>
-<p class="mk-m-vals">One entity, one open invoice movement and USD per case. No legal, tax or audit advice. Host compatibility and installed demo timing are UNPROVEN.</p>
-</section>
-<aside style="max-width:60rem;margin:2rem auto;padding:1rem 1.25rem;border:1px solid currentColor;border-radius:.75rem" data-play><strong>Trace an amended payment term to expected cash</strong> · <a href="#demo">Synthetic demo</a>. Installed execution and walkthrough timing are UNPROVEN.</aside>
-<footer class="native-footer"><div class="wrap footer-inner"><span><bdi lang="en">AmendCash</bdi> · <bdi>0.1.0</bdi></span><a href="#top">Back to top</a></div></footer>
-<script data-mk>window.__MK={"scene": "none", "float": "", "c1": "#184B77", "c2": "#EDF3F7", "ok": "#43576C", "cx": 0.8, "cy": 0.4, "size": 0.6, "alpha": 0.38};
-if(window.innerWidth<700){window.__MK.alpha=Math.min(window.__MK.alpha||.4,.2);}
-/* OmniMesh motion kit. Vanilla JS, no dependencies. Config: window.__MK = {scene,c1,c2,ok,cx,alpha,light} */
-(function () {
-  'use strict';
-  var C = window.__MK || {};
-  C.scene = C.scene || 'shield'; C.c1 = C.c1 || '#f5a524'; C.c2 = C.c2 || '#ffd27a'; C.ok = C.ok || '#2bd576';
-  C.cx = C.cx == null ? 0.74 : C.cx; C.alpha = C.alpha || 0.6;
-  var motionPreference = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)');
-  var RM = !!(motionPreference && motionPreference.matches);
-  var FINE = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);
-  var doc = document, root = doc.documentElement;
-  var motionCallbacks = [];
-  function $$(s, r) { return [].slice.call((r || doc).querySelectorAll(s)); }
-  function updateMotionPreference(event) {
-    RM = event.matches;
-    motionCallbacks.forEach(function (callback) { callback(); });
+    </section><section id="play"><h2>Across the Month Line</h2><p>Move the receipt and reconcile the closing cash in three fictional cases. Untimed practice is available.</p><a class="button" href="play/index.html">Open the game</a></section></main><footer class="mk-footer wrap"><p>OmniMesh · Verifiable evidence gates for AI-assisted engineering</p><p><a href="license.txt">Apache-2.0 license</a> · Project repository: QidarSarhan/amendcash · v0.1.0 · <a href="ar/index.html" hreflang="ar">العربية</a></p></footer><script>(function runScene() {
+  const scene = document.querySelector('.scene');
+  if (!scene || !('IntersectionObserver' in window)) return;
+  const replay = scene.querySelector('.replay');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = false;
+  let started = false;
+  function sync() {
+    scene.classList.toggle('in-view', visible && !document.hidden);
+    replay.hidden = motion.matches;
+    if (motion.matches) scene.classList.remove('playing');
+    else if (visible && !document.hidden && !started) {
+      started = true;
+      scene.classList.add('playing');
+    }
   }
-  if (motionPreference) {
-    if (motionPreference.addEventListener) motionPreference.addEventListener('change', updateMotionPreference);
-    else motionPreference.addListener(updateMotionPreference);
-  }
-  root.style.setProperty('--mk-c1', C.c1);
-  root.style.setProperty('--mk-glow', C.glow || (C.c1 + '66'));
-
-  function findHero() {
-    var h = doc.querySelector('h1'); if (!h) return null;
-    var best = h, e = h.parentElement, lim = Math.max(innerHeight * 1.5, 900);
-    while (e && e.tagName !== 'BODY' && e.tagName !== 'MAIN' && e.tagName !== 'HTML') {
-      if (e.getBoundingClientRect().height <= lim) best = e; else break;
-      e = e.parentElement;
-    }
-    return best;
-  }
-  var hero = findHero();
-
-  function initProgress() {
-    var bar = doc.createElement('div'); bar.className = 'mk-progress'; bar.setAttribute('aria-hidden', 'true');
-    doc.body.appendChild(bar);
-    var tick = false;
-    function upd() { tick = false; if (RM) return; var m = root.scrollHeight - innerHeight; root.style.setProperty('--mk-p', m > 0 ? Math.min(1, scrollY / m).toFixed(4) : 0); }
-    addEventListener('scroll', function () { if (!RM && !tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
-    upd();
-    motionCallbacks.push(function () { if (!RM && !tick) upd(); });
-  }
-
-  function initHeroIntro() {
-    if (!hero) return;
-    var sel = 'h1, h1 ~ p, .eyebrow, [class*=eyebrow], .lead, .cta, .actions, .stats, .metrics';
-    var seen = [], i = 0;
-    $$(sel, hero).forEach(function (el) {
-      if (seen.indexOf(el) > -1 || el.closest('.term,pre,figure')) return;
-      seen.push(el); el.style.setProperty('--mk-d', (0.08 * i++).toFixed(2) + 's'); el.classList.add('mk-hi');
-    });
-    $$('.btn.primary, .btn-primary, .cta a:first-child', hero).forEach(function (b) { b.classList.add('mk-shine'); });
-  }
-
-  function initReveal() {
-    if (!('IntersectionObserver' in window)) return;
-    var sel = 'section h2, section .sub, .card, article, .pipeline li, .chip, .limits li, .limits, .pane, .tabs, .title-block, .ledger, .agents-list li, footer';
-    var els = $$(sel).filter(function (el) { return !(hero && hero.contains(el)); });
-    els = els.filter(function (el) { return !els.some(function (o) { return o !== el && o.contains(el); }); });
-    var tiltSel = '.card, .pane, article, .pipeline li, .ledger';
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var el = en.target; io.unobserve(el); el.classList.add('mk-in');
-        if (el.classList.contains('mk-tilt')) setTimeout(function () { el.classList.add('mk-done'); }, 1100);
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    els.forEach(function (el) {
-      var sibs = el.parentElement ? [].slice.call(el.parentElement.children) : [el];
-      el.style.setProperty('--mk-d', (Math.min(sibs.indexOf(el), 6) * 0.07).toFixed(2) + 's');
-      el.classList.add('mk-rv');
-      if (FINE && el.matches(tiltSel)) el.classList.add('mk-tilt');
-      io.observe(el);
-    });
-    if (!FINE) return;
-    $$('.mk-tilt').forEach(function (el) {
-      el.addEventListener('pointermove', function (e) {
-        if (RM) return;
-        var r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
-        el.style.setProperty('--ry', (px * 9).toFixed(2) + 'deg'); el.style.setProperty('--rx', (-py * 7).toFixed(2) + 'deg');
-      });
-      el.addEventListener('pointerleave', function () { if (RM) return; el.style.setProperty('--ry', '0deg'); el.style.setProperty('--rx', '0deg'); });
-    });
-    motionCallbacks.push(function () {
-      if (!RM) return;
-      $$('.mk-tilt').forEach(function (el) {
-        el.style.removeProperty('--rx');
-        el.style.removeProperty('--ry');
-      });
-    });
-  }
-
-  function initCounters() {
-    if (!('IntersectionObserver' in window)) return;
-    var leaves = $$('.stats *, .metrics *, .facts *, [class*=stat] *').filter(function (el) {
-      return el.children.length === 0 && /^\d{1,4}$/.test(el.textContent.trim());
-    });
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (en) {
-        if (RM || !en.isIntersecting) return; io.unobserve(en.target);
-        leaves.splice(leaves.indexOf(en.target), 1);
-        var el = en.target, n = parseInt(el.textContent.trim(), 10), t0 = performance.now();
-        el.setAttribute('aria-label', String(n));
-        (function step(now) {
-          var p = RM ? 1 : Math.min(1, (now - t0) / 1100), v = 1 - Math.pow(1 - p, 3);
-          el.textContent = String(Math.round(n * v));
-          if (p < 1) requestAnimationFrame(step);
-        })(t0);
-      });
-    }, { threshold: 0.6 });
-    function applyMotionPreference() {
-      if (RM) io.disconnect();
-      else leaves.forEach(function (el) { io.observe(el); });
-    }
-    applyMotionPreference();
-    motionCallbacks.push(applyMotionPreference);
-  }
-
-  /* ---------- 3D scenes: each returns {n:[[x,y,z]], e:[[i,j]], dn:dotCount, polys?, upd?(t)} ---------- */
-  var B = {};
-  B.shield = function () {
-    var P = [[0, -1.15], [.95, -.78], [.95, .22], [.6, .88], [0, 1.2], [-.6, .88], [-.95, .22], [-.95, -.78]], Z = [-.34, 0, .34], n = [], e = [], L = P.length, i, k;
-    for (k = 0; k < 3; k++) P.forEach(function (p) { var s = 1 - Math.abs(Z[k]) * .35; n.push([p[0] * s, p[1] * s, Z[k]]); });
-    for (k = 0; k < 3; k++) for (i = 0; i < L; i++) { e.push([k * L + i, k * L + (i + 1) % L]); if (k < 2) e.push([k * L + i, (k + 1) * L + i]); }
-    var c = n.length; n.push([0, 0, 0]); for (i = 0; i < L; i++) e.push([c, L + i]);
-    var sh = []; for (i = 0; i <= 8; i++) { var a = Math.PI * i / 8; sh.push(n.length); n.push([Math.cos(a) * .2, -.05 - Math.sin(a) * .26, 0]); }
-    for (i = 0; i < 8; i++) e.push([sh[i], sh[i + 1]]);
-    var bx = [[-.3, -.05], [.3, -.05], [.3, .5], [-.3, .5]].map(function (q) { n.push([q[0], q[1], 0]); return n.length - 1; });
-    for (i = 0; i < 4; i++) e.push([bx[i], bx[(i + 1) % 4]]);
-    return { n: n, e: e, dn: n.length };
-  };
-  B.arch = function () {
-    var n = [], e = [], R = 1, seg = 16, i;
-    [-.45, .45].forEach(function (z) {
-      var s = n.length; for (i = 0; i <= seg; i++) { var a = Math.PI * i / seg; n.push([Math.cos(a) * R, -Math.sin(a) * R, z]); }
-      for (i = 0; i < seg; i++) e.push([s + i, s + i + 1]);
-      var l = n.length; n.push([R, 0, z], [R, 1.25, z], [-R, 0, z], [-R, 1.25, z]);
-      e.push([s, l], [l, l + 1], [s + seg, l + 2], [l + 2, l + 3]);
-    });
-    var half = seg + 5; for (i = 0; i <= seg; i += 2) e.push([i, half + i]);
-    var dn = n.length, g = n.length;
-    for (i = -3; i <= 3; i++) n.push([i * .5, 1.25, -1.3], [i * .5, 1.25, 1.3], [-1.6, 1.25, i * .43], [1.6, 1.25, i * .43]);
-    for (i = 0; i < 7; i++) e.push([g + i * 4, g + i * 4 + 1], [g + i * 4 + 2, g + i * 4 + 3]);
-    return { n: n, e: e, dn: dn };
-  };
-  B.mask = function () {
-    var P = [], n = [], i, base = [];
-    for (i = 0; i < 7; i++) { var y = -1 + i * .33, w = .5 + ((i * 37) % 7) / 7 * .9, z = ((i % 3) - 1) * .35; base.push(w); P.push({ y: y, z: z, w: w, k: 'bar' }); }
-    n.push([1.25, .1, .4]);
-    return { n: n, e: [], dn: 1, polys: P, focus: 0, upd: function (t) { P.forEach(function (p, i) { p.w = base[i] * (.7 + .3 * Math.sin(t * .9 + i * .8)); }); } };
-  };
-  B.lattice = function () {
-    var n = [], e = [], cols = 5, rows = 4, s = .55, r, c, k;
-    for (r = 0; r < rows; r++) for (c = 0; c < cols; c++) {
-      var cx = (c - (cols - 1) / 2) * s * 2, cy = (r - (rows - 1) / 2) * s * 2, b = n.length;
-      for (k = 0; k < 8; k++) { var a = Math.PI / 4 * k; n.push([cx + Math.cos(a) * s * .9, cy + Math.sin(a) * s * .9, 0]); }
-      for (k = 0; k < 8; k++) e.push([b + k, b + (k + 3) % 8]);
-    }
-    return { n: n, e: e, dn: n.length, upd: function (t) { n.forEach(function (v) { v[2] = Math.sin(v[0] * 1.3 + t) * .06 + Math.cos(v[1] * 1.1 - t * .8) * .05; }); } };
-  };
-  B.diff = function () {
-    var P = [], n = [], e = [], i;
-    [-.55, .55].forEach(function (z, pl) {
-      for (i = 0; i < 8; i++) {
-        var w = .4 + ((i * 53 + pl * 17) % 9) / 9 * .7, hot = i === 3;
-        P.push({ y: -1 + i * .28, z: z, x0: -1.1, w: w * 2, h: .12, k: hot ? (pl ? 'add' : 'del') : 'ctx' });
-      }
-    });
-    for (i = 0; i < 8; i++) { n.push([-1.1, -1 + i * .28 + .06, -.55], [-1.1, -1 + i * .28 + .06, .55]); e.push([2 * i, 2 * i + 1]); }
-    return { n: n, e: e, dn: n.length, polys: P };
-  };
-  B.grid = function () {
-    var n = [], e = [], W = 13, H = 8, x, y;
-    for (y = 0; y < H; y++) for (x = 0; x < W; x++) n.push([(x - (W - 1) / 2) * .2, (y - (H - 1) / 2) * .2, 0]);
-    for (y = 0; y < H; y++) for (x = 0; x < W; x++) { var i = y * W + x; if (x < W - 1) e.push([i, i + 1]); if (y < H - 1) e.push([i, i + W]); }
-    return { n: n, e: e, dn: n.length, upd: function (t) { for (var i = 0; i < n.length; i++) { var gx = i % W, gy = (i / W) | 0; n[i][2] = Math.sin(gx * .55 + t * 1.1) * .18 + Math.cos(gy * .7 - t * .9) * .14; } } };
-  };
-  var CFG = {
-    shield: { b: B.shield, ax: -.12, ay: .3, amp: .32, sc: 1 },
-    arch: { b: B.arch, ax: -.42, ay: .6, amp: .45, sc: .78 },
-    mask: { b: B.mask, ax: -.25, ay: .35, amp: .4, sc: .95 },
-    lattice: { b: B.lattice, ax: -.95, ay: .25, amp: .35, sc: .62 },
-    diff: { b: B.diff, ax: -.2, ay: .65, amp: .35, sc: .9 },
-    grid: { b: B.grid, ax: -.85, ay: .35, amp: .4, sc: .85 }
-  };
-
-  function rgb(h) { h = h.replace('#', ''); if (h.length === 3) h = h.replace(/(.)/g, '$1$1'); return [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)]; }
-  function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + Math.max(0, Math.min(1, a)).toFixed(3) + ')'; }
-
-  function initScene() {
-    if (C.scene === 'none' || !hero) return; var cfg = CFG[C.scene] || CFG.shield;
-    var canvas = doc.createElement('canvas'); canvas.className = 'mk-scene'; canvas.setAttribute('aria-hidden', 'true');
-    var fallback = doc.createElement('span'); fallback.className = 'mk-scene-fallback'; canvas.appendChild(fallback);
-    hero.classList.add('mk-hero'); hero.insertBefore(canvas, hero.firstChild);
-    if (C.hide) $$(C.hide).forEach(function (el) { el.style.display = 'none'; });
-    var ctx = canvas.getContext('2d'); if (!ctx) return;
-    var sc = cfg.b(), c1 = rgb(C.c1), c2 = rgb(C.c2 || C.c1), ok = rgb(C.ok), red = rgb('#ff5d6c');
-    var W = 0, H = 0, CX = 0, CY = 0, S = 0, dpr = 1, D = 3.4, ax = cfg.ax, ay = cfg.ay, mx = .5, my = .5;
-    var vis = true, frames = 0, slow = 0, last = 0, stopped = false, narrow = false;
-    var frameId;
-    window.__MKstats = { frames: 0, scene: C.scene, slow: 0, rm: RM };
-
-    function size() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2); W = hero.clientWidth; H = hero.clientHeight; narrow = W < 720;
-      canvas.width = Math.max(1, Math.round(W * dpr)); canvas.height = Math.max(1, Math.round(H * dpr));
-      CX = W * (narrow ? .5 : C.cx); CY = H * (narrow ? .5 : (C.cy == null ? .5 : C.cy));
-      S = (narrow ? Math.min(W * .34, H * .26) : Math.min(W * .3, H * .4)) * cfg.sc * (C.size || 1);
-    }
-    function pr(v) {
-      var cy = Math.cos(ay), sy = Math.sin(ay), x1 = v[0] * cy + v[2] * sy, z1 = -v[0] * sy + v[2] * cy;
-      var cx = Math.cos(ax), sx = Math.sin(ax), y2 = v[1] * cx - z1 * sx, z2 = v[1] * sx + z1 * cx, s = D / (D + z2);
-      return [CX + x1 * S * s, CY + y2 * S * s, s];
-    }
-    function depthA(s) { return Math.max(.12, Math.min(1, (s - .6) * 1.6)); }
-    function draw(t) {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      var A = C.alpha * (narrow ? .55 : 1), i, P = sc.n.map(pr);
-      if (sc.polys) {
-        sc.polys.forEach(function (p) {
-          var x0 = p.x0 != null ? p.x0 : -p.w, ww = p.x0 != null ? p.w : p.w * 2, h = p.h || .2;
-          var q = [[x0, p.y, p.z], [x0 + ww, p.y, p.z], [x0 + ww, p.y + h, p.z], [x0, p.y + h, p.z]].map(pr), col = c1, fa = .32;
-          if (p.k === 'add') { col = ok; fa = .85; } else if (p.k === 'del') { col = red; fa = .85; } else if (p.k === 'ctx') { fa = .13; }
-          ctx.beginPath(); ctx.moveTo(q[0][0], q[0][1]); for (var k = 1; k < 4; k++) ctx.lineTo(q[k][0], q[k][1]); ctx.closePath();
-          ctx.fillStyle = rgba(col, fa * A * 1.6); ctx.fill(); ctx.strokeStyle = rgba(col, .55 * A); ctx.lineWidth = 1; ctx.stroke();
-        });
-      }
-      ctx.lineWidth = 1.2;
-      sc.e.forEach(function (ed) {
-        var a = P[ed[0]], b = P[ed[1]]; ctx.strokeStyle = rgba(c1, A * .85 * depthA((a[2] + b[2]) / 2));
-        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
-      });
-      var pulse = (t * .32) % 1, dn = sc.dn || 0;
-      for (i = 0; i < dn; i++) {
-        var p = P[i], d = Math.abs(i / dn - pulse); d = Math.min(d, 1 - d); var hot = d < .045;
-        ctx.beginPath(); ctx.arc(p[0], p[1], (hot ? 4.2 : 2.3) * p[2], 0, 6.2832);
-        ctx.fillStyle = rgba(hot ? ok : c2, (hot ? .95 : .8) * A * depthA(p[2]) * 1.2); ctx.fill();
-        if (hot) { ctx.beginPath(); ctx.arc(p[0], p[1], 11 * p[2], 0, 6.2832); ctx.strokeStyle = rgba(ok, .4 * A); ctx.stroke(); }
-      }
-      if (sc.focus != null) {
-        var f = P[sc.focus], r = 7 + 3 * Math.sin(t * 3); ctx.beginPath(); ctx.arc(f[0], f[1], r, 0, 6.2832);
-        ctx.strokeStyle = rgba(ok, .9 * A); ctx.lineWidth = 1.6; ctx.stroke(); ctx.fillStyle = rgba(ok, .9 * A); ctx.beginPath(); ctx.arc(f[0], f[1], 3, 0, 6.2832); ctx.fill();
-      }
-    }
-    function frame(now) {
-      if (RM || stopped) return;
-      if (!vis || doc.hidden) { last = 0; frameId = requestAnimationFrame(frame); return; }
-      var t = now / 1000;
-      if (last) { var dt = now - last; if (dt > 34) slow++; else if (slow > 0) slow--; if (slow > 45) { if (dpr > 1) { dpr = 1; size(); slow = 0; } else { stopped = true; return; } } }
-      last = now; frames++; window.__MKstats.frames = frames; window.__MKstats.slow = slow;
-      if (sc.upd) sc.upd(t);
-      ax += (cfg.ax + (my - .5) * -.4 - ax) * .06;
-      ay += (cfg.ay + Math.sin(t * .4) * cfg.amp + (mx - .5) * .8 - ay) * .06;
-      draw(t); frameId = requestAnimationFrame(frame);
-    }
-    function staticScene() {
-      if (sc.upd) sc.upd(2.2);
-      ax = cfg.ax; ay = cfg.ay;
-      draw(2.2);
-    }
-    function resize() { size(); if (RM) staticScene(); else if (stopped) draw(2.2); }
-    if (window.ResizeObserver) new ResizeObserver(resize).observe(hero); else addEventListener('resize', resize);
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }, { threshold: 0 }).observe(hero);
-    if (FINE) addEventListener('pointermove', function (e) { if (RM) return; var r = hero.getBoundingClientRect(); mx = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width))); my = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height))); }, { passive: true });
-    function applyMotionPreference() {
-      window.__MKstats.rm = RM;
-      cancelAnimationFrame(frameId);
-      if (RM) {
-        last = 0; slow = 0; mx = .5; my = .5;
-        staticScene();
-      } else if (!stopped) {
-        frameId = requestAnimationFrame(frame);
-      }
-    }
-    size();
-    applyMotionPreference();
-    motionCallbacks.push(applyMotionPreference);
-  }
-
-
-  function initFloat() {
-    if (!C.float) return;
-    var el = doc.querySelector(C.float); if (!el) return;
-    var rtl = root.dir === 'rtl' || doc.body.dir === 'rtl', sgn = rtl ? -1 : 1, mx = 0, my = 0, cx = 0, cy = 0, vis = true;
-    var frameId;
-    var originalStyle = { transform: el.style.transform, willChange: el.style.willChange, transformStyle: el.style.transformStyle };
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(el);
-    if (FINE) addEventListener('pointermove', function (e) { if (RM) return; mx = (e.clientX / innerWidth - .5) * 2; my = (e.clientY / innerHeight - .5) * 2; }, { passive: true });
-    function loop() {
-      if (RM) return;
-      if (vis && !doc.hidden) {
-        cx += (mx - cx) * .08; cy += (my - cy) * .08;
-        var ry = sgn * cx * -2.2, rx = cy * 1.6;
-        el.style.transform = (Math.abs(ry) + Math.abs(rx) < .03) ? 'none' : 'perspective(1500px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
-      }
-      frameId = requestAnimationFrame(loop);
-    }
-    function applyMotionPreference() {
-      cancelAnimationFrame(frameId);
-      if (RM) {
-        mx = 0; my = 0; cx = 0; cy = 0;
-        Object.assign(el.style, originalStyle);
-      } else {
-        el.style.willChange = 'transform'; el.style.transformStyle = 'preserve-3d';
-        loop();
-      }
-    }
-    applyMotionPreference();
-    motionCallbacks.push(applyMotionPreference);
-  }
-
-  function boot() {
-    RM = !!(motionPreference && motionPreference.matches);
-    try { initProgress(); initHeroIntro(); initReveal(); initCounters(); initScene(); initFloat(); } catch (err) { if (window.console) console.warn('motion-kit', err); }
-  }
-  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot); else boot();
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(scene);
+  document.addEventListener('visibilitychange', sync);
+  motion.addEventListener('change', sync);
+  replay.addEventListener('click', () => {
+    if (motion.matches) return;
+    scene.classList.remove('playing');
+    void scene.offsetWidth;
+    scene.classList.add('playing');
+  });
 })();
-
-</script>
-<!--mkf--><script type="application/json" id="mkf-config">{"product": "AmendCash", "lang": "en", "flavour": "ruler", "repo": "QidarSarhan/amendcash", "stars": 0, "forks": 0, "showCounts": false, "marquee": ["contracts", "invoices", "cash-scenarios", "1 standard-library script", "0 third-party runtime dependencies"], "links": {"github": "https://github.com/QidarSarhan/amendcash", "rss": "https://github.com/QidarSarhan/amendcash/releases.atom"}, "typewriter": {"enabled": true, "selector": "h1"}, "labels": {"copy": "Copy", "copied": "Copied", "stars": "stars", "forks": "forks", "rss": "Releases feed", "github": "GitHub"}}</script><script defer src="mkf/features.js"></script><!--/mkf--></body>
-</html>
+(function runWalkthrough(product, ar) {
+  const L=(en,a)=>ar?a:en;
+  const byId=id=>document.getElementById(id);
+  const status=byId('demo-status');
+  const cash=byId('cash-outcome');
+  const release=byId('release-results');
+  if (cash) {
+    cash.hidden=true;
+    byId('ready-note').hidden=false;
+    document.querySelector('.v5-controls').hidden=false;
+    byId('apply').onclick=()=>{
+      cash.hidden=false;
+      byId('ready-note').hidden=true;
+      status.textContent=L('Expected amended closing cash: May USD 6,000, June USD 18,000.','الرصيد المتوقع بعد التعديل: 6,000 دولار في مايو و18,000 دولار في يونيو.');
+    };
+    byId('pending').onclick=()=>{
+      cash.hidden=true;
+      byId('ready-note').hidden=true;
+      status.textContent=L('Needs review. Confirm applicability, dates and baseline inclusion before showing financial results.','تحتاج الحالة إلى مراجعة. أكّد انطباق التعديل والتواريخ وإدراج التحصيل في الأساس قبل عرض النتائج المالية.');
+    };
+  }
+  if (release) {
+    const controls=byId('release-controls');
+    for (const result of release.children) result.hidden=true;
+    controls.hidden=false;
+    controls.onclick=(event)=>{
+      const button=event.target.closest('button[data-stage]');
+      if (!button) return;
+      const stage=Number(button.dataset.stage);
+      Array.from(release.children).forEach((result,i)=>{result.hidden=i!==stage;});
+      controls.querySelectorAll('button').forEach((control)=>control.setAttribute('aria-pressed',String(control===button)));
+      status.textContent=stage ? L('Four records reviewed. One historical coverage gap remains.','رُوجعت أربعة سجلات وبقيت فجوة تاريخية واحدة.') :
+        L('Four records need review. The date-format check is unrelated.','تحتاج أربعة سجلات إلى مراجعة. فحص تنسيق التاريخ غير مرتبط بالتغيير.');
+    };
+  }
+  const section=byId('checklist');
+  const checks=Array.from(section.querySelectorAll('input[type=checkbox]'));
+  const fields=Array.from(section.querySelectorAll('input[type=text]'));
+  const preview=byId('card-preview');
+  const cardStatus=byId('card-status');
+  const key=product+'-review-card-v1';
+  function update() {
+    preview.value=[L('Practice sample','مثال للتدرّب'), ...checks.map(box=>(box.checked?'[x] ':'[ ] ')+box.nextElementSibling.textContent),
+      ...fields.filter(field=>field.value.trim()).map(field=>field.parentElement.firstChild.textContent+' · '+field.value.trim())].join('\n');
+  }
+  try {
+    const saved=JSON.parse(localStorage.getItem(key));
+    if (saved && Array.isArray(saved.checks) && Array.isArray(saved.fields)) {
+      checks.forEach((box,i)=>{box.checked=saved.checks[i]===true;});
+      fields.forEach((field,i)=>{field.value=String(saved.fields[i]??'').slice(0,100);});
+    }
+  } catch {}
+  section.addEventListener('input',update);
+  byId('save-card').onclick=()=>{
+    try {
+      localStorage.setItem(key,JSON.stringify({checks:checks.map(box=>box.checked),fields:fields.map(field=>field.value)}));
+      cardStatus.textContent=L('Saved on this device.','حُفظت على هذا الجهاز.');
+    } catch { cardStatus.textContent=L('Saving is unavailable. You can download the text card.','يتعذّر الحفظ. يمكنك تنزيل البطاقة النصية.'); }
+  };
+  byId('delete-card').onclick=()=>{
+    try {
+      localStorage.removeItem(key);
+      checks.forEach(box=>{box.checked=false;});
+      fields.forEach(field=>{field.value='';});
+      update();
+      cardStatus.textContent=L('Saved card deleted.','حُذفت البطاقة المحفوظة.');
+    } catch { cardStatus.textContent=L('This browser blocked access to saved cards.','حظر المتصفح الوصول إلى البطاقات المحفوظة.'); }
+  };
+  byId('export-card').onclick=()=>{
+    const url=URL.createObjectURL(new Blob([preview.value],{type:'text/plain;charset=utf-8'}));
+    const link=document.createElement('a');
+    link.href=url;
+    link.download=product+'-practice.txt';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  };
+  update();
+  byId('card-tools').hidden=false;
+})("amendcash",false);</script></body></html>
