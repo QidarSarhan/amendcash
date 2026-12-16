@@ -1,6 +1,7 @@
 """Synthetic filesystem tests for the bounded bundle reader."""
 
 import hashlib
+from contextlib import nullcontext, redirect_stderr, redirect_stdout
 import importlib.util
 import io
 import os
@@ -59,6 +60,64 @@ class BundleReaderTests(unittest.TestCase):
     def test_relative_case_under_working_directory(self):
         with mock.patch.object(trace.Path, "cwd", return_value=self.root):
             self.assertEqual(trace.read_bundle("fixture/case.json")["case.json"].data, b"{}")
+
+    @unittest.skipUnless(os.name == "posix", "Descriptor-relative directory scan")
+    def test_scan_stops_at_last_required_name(self):
+        def entries():
+            for name in self.inputs:
+                yield Path(name)
+            self.fail("scan continued past the last sibling")
+
+        with mock.patch.object(trace.os, "scandir", return_value=nullcontext(entries())) as scan, \
+                mock.patch.object(trace.os, "listdir", side_effect=AssertionError), \
+                mock.patch.object(trace, "MAX_DIRECTORY_ENTRIES", len(self.inputs)):
+            self.assertEqual(set(trace.read_bundle(self.case)), set(self.inputs))
+            self.assertIsInstance(scan.call_args[0][0], int)
+
+    @unittest.skipUnless(os.name == "posix", "Descriptor-relative directory scan")
+    def test_scan_limit_returns_private_cli_error(self):
+        errors, output = io.StringIO(), io.StringIO()
+        with mock.patch.object(trace, "MAX_DIRECTORY_ENTRIES", 3), \
+                redirect_stderr(errors), redirect_stdout(output):
+            self.assertEqual(trace.main(["trace", str(self.case)]), 2)
+        self.assertIn("scan exceeds 3 entries", errors.getvalue())
+        self.assertNotIn(str(self.root), errors.getvalue())
+        self.assertEqual(output.getvalue(), "")
+
+    @unittest.skipUnless(os.name == "posix", "POSIX change detection")
+    def test_changed_or_replaced_earlier_file_invalidates_bundle(self):
+        read = trace._read_fd
+        for replace in (False, True):
+            with self.subTest(replace=replace):
+                self.case.write_bytes(b"{}")
+
+                def read_then_change(fd):
+                    result = read(fd)
+                    if result.data == b"{}":
+                        if replace:
+                            other = self.root / "replacement"
+                            other.write_bytes(b"[]")
+                            other.replace(self.case)
+                        else:
+                            self.case.write_bytes(b"changed")
+                    return result
+
+                with mock.patch.object(trace, "_read_fd", side_effect=read_then_change):
+                    self.assert_rejected(self.case, "Bundle inputs changed during reading.")
+
+    @unittest.skipUnless(os.name == "nt", "Windows sharing modes")
+    def test_windows_denies_changes_to_earlier_inputs(self):
+        read = trace._read_fd
+
+        def check_share(fd):
+            result = read(fd)
+            if result.data == self.inputs["cash-plan.csv"]:
+                with self.assertRaises(PermissionError):
+                    self.case.write_bytes(b"changed")
+            return result
+
+        with mock.patch.object(trace, "_read_fd", side_effect=check_share):
+            self.assertEqual(trace.read_bundle(self.case)["case.json"].data, b"{}")
 
     def test_parent_traversal_is_rejected_before_filesystem_read(self):
         for path in ("fixture/../fixture/case.json", r"fixture\..\fixture\case.json"):

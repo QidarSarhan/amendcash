@@ -30,6 +30,7 @@ class BuildTests(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name).resolve()
         for relative in ("tools/build.py", "product.json", "plugin.json", "README.md",
+                         "docs/README.ar.md.in", "README.ar.md",
                          "SECURITY.md", f"{SKILL}/SKILL.md", AGENT,
                          f"{SKILL}/references/formats.md", f"{SKILL}/references/limits.md",
                          f"{SKILL}/scripts/amendcash.py"):
@@ -68,6 +69,17 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(readme.read_bytes(), amended)
         self.run_build("--check")
 
+    def test_arabic_readme_is_generated_checked_and_packaged(self):
+        arabic = self.root / "README.ar.md"
+        arabic.write_bytes(b"stale")
+        self.assertIn("README.ar.md", self.run_build("--check", code=1).stderr)
+        self.run_build("--dist")
+        expected = (self.root / "docs/README.ar.md.in").read_text(encoding="utf-8")
+        self.assertEqual(arabic.read_text(encoding="utf-8"), expected.replace("@ARCHIVE@", ARCHIVE))
+        with zipfile.ZipFile(self.archive) as archive:
+            self.assertEqual(archive.read("README.ar.md"), arabic.read_bytes())
+        self.run_build("--check")
+
     def test_tag_matches_only_the_skill_version(self):
         self.run_build("--check", "--expect-tag", "v0.1.0")
         for tag in ("0.1.0", "v0.1.1", "../v0.1.0", ""):
@@ -94,7 +106,7 @@ class BuildTests(unittest.TestCase):
         self.run_build("--dist")
         with zipfile.ZipFile(self.archive) as archive:
             self.assertEqual(archive.namelist(), sorted([
-                "plugin.json", "README.md", "LICENSE", "SECURITY.md", f"{SKILL}/SKILL.md",
+                "plugin.json", "README.md", "README.ar.md", "LICENSE", "SECURITY.md", f"{SKILL}/SKILL.md",
                 AGENT, f"{SKILL}/references/formats.md", f"{SKILL}/references/limits.md",
                 f"{SKILL}/scripts/amendcash.py",
                 *(f"{SKILL}/examples/demo/{name}" for name in DEMO),

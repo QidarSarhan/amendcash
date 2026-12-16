@@ -12,6 +12,28 @@ ROOT = SCRIPT.parents[3]
 class DocumentationFactsTests(unittest.TestCase):
     def setUp(self):
         self.readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.skill = (SCRIPT.parents[1] / "SKILL.md").read_text(encoding="utf-8")
+
+    def test_evidence_guidance_describes_locations_and_hashes(self):
+        for fact in ("clause label", "inclusive line numbers", "row numbers",
+                     "SHA-256", "omits clause text and row contents"):
+            self.assertIn(fact, self.skill)
+
+    def test_private_examples_explain_setup_before_commands(self):
+        for document in (self.readme, self.skill):
+            setup = document.index("create `review-bundle/case.json` and its three sibling files")
+            self.assertLess(setup, document.index('trace "review-bundle/case.json"'))
+            self.assertLess(setup, document.index('evidence --case "review-bundle/case.json"'))
+
+    def test_arabic_quick_start_matches_english(self):
+        arabic = (ROOT / "README.ar.md").read_text(encoding="utf-8")
+        self.assertIn("(README.ar.md)", self.readme)
+        commands = re.compile(r"^python3 -I .+$", re.MULTILINE)
+        self.assertEqual(commands.findall(arabic), commands.findall(self.readme))
+        for fact in ("Python 3.8", "py -3 -I", "INV-104", "12,000", "18,000", "6,000",
+                     "مايو", "يونيو 2027", "5 MiB", "128 MiB", "untrusted_data_notice",
+                     "`0`", "`1`", "`2`", "amendcash-v0.1.0.zip", "README.md#install"):
+            self.assertIn(fact, arabic)
 
     def test_quick_start_points_to_cli_and_uses_its_options(self):
         script = SCRIPT.relative_to(ROOT).as_posix()

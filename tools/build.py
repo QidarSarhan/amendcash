@@ -23,7 +23,7 @@ MAX_PREVIOUS_ZIP_BYTES = 128 * 1024 * 1024
 START = "<!-- BEGIN GENERATED INSTALL -->"
 END = "<!-- END GENERATED INSTALL -->"
 ARCHIVE_MEMBERS = (
-    "LICENSE", "README.md", "SECURITY.md", "plugin.json",
+    "LICENSE", "README.md", "README.ar.md", "SECURITY.md", "plugin.json",
     f"{SKILL}/SKILL.md", AGENT,
     f"{SKILL}/examples/demo/amendment.txt",
     f"{SKILL}/examples/demo/case.json",
@@ -183,6 +183,8 @@ def generated(root, skill, product):
         START,
         "## Install",
         "",
+        "[العربية](README.ar.md)",
+        "",
         f"Extract `{archive_name(skill['version'])}` and use `{SKILL}/` as the standalone skill directory."
         "",
         "For Claude, repackage the standalone skill folder as the ZIP root before uploading.",
@@ -215,8 +217,11 @@ def generated(root, skill, product):
     for key in ("display_name", "short_description", "default_prompt"):
         agent.append(f"  {key}: {json.dumps(product[key], ensure_ascii=False)}")
     agent.extend(("policy:", "  allow_implicit_invocation: false", ""))
+    arabic = read_file(root, "docs/README.ar.md.in").decode("utf-8")
+    arabic = arabic.replace("@ARCHIVE@", archive_name(skill["version"]))
     return {
         "README.md": readme.encode("utf-8"),
+        "README.ar.md": arabic.encode("utf-8"),
         "plugin.json": (json.dumps(plugin, ensure_ascii=False, indent=2) + "\n").encode("utf-8"),
         AGENT: "\n".join(agent).encode("utf-8"),
     }

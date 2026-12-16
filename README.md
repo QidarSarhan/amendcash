@@ -31,6 +31,8 @@ In a host with the skill enabled, explicitly invoke `$amendcash` for the demo wo
 <!-- BEGIN GENERATED INSTALL -->
 ## Install
 
+[العربية](README.ar.md)
+
 Extract `amendcash-v0.1.0.zip` and use `skills/amendcash/` as the standalone skill directory.
 For Claude, repackage the standalone skill folder as the ZIP root before uploading.
 

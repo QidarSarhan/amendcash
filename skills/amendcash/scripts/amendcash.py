@@ -18,6 +18,7 @@ from typing import Dict, NamedTuple, Optional, Tuple
 
 
 MAX_INPUT_BYTES = 5 * 1024 * 1024
+MAX_DIRECTORY_ENTRIES = 4096
 MAX_AMENDMENT_LINES = 100_000
 MAX_MONEY_DIGITS = 60
 MAX_CASH_PLAN_ROWS = 1200
@@ -80,6 +81,26 @@ def _read_fd(fd):
     return BundleFile(data, hashlib.sha256(data).hexdigest())
 
 
+def _check_names(directory):
+    # Preserve exact spelling even on case-insensitive filesystems.
+    missing = set(BUNDLE_FILES)
+    with os.scandir(directory) as entries:
+        for count, entry in enumerate(entries, 1):
+            if count > MAX_DIRECTORY_ENTRIES:
+                raise BundleError(
+                    f"Bundle directory scan exceeds {MAX_DIRECTORY_ENTRIES} entries. "
+                    "Use a directory containing only the four bundle files.")
+            missing.discard(entry.name)
+            if not missing:
+                return
+    raise BundleError("Unable to read the case bundle.")
+
+
+def _fingerprint(info):
+    return (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns,
+            info.st_ctime_ns, info.st_nlink)
+
+
 def _read_posix(parent):
     if (os.open not in os.supports_dir_fd
             or not all(hasattr(os, flag) for flag in
@@ -93,21 +114,23 @@ def _read_posix(parent):
         for part in parent.parts[1:]:
             directory = os.open(part, directory_flags, dir_fd=directory)
             stack.callback(os.close, directory)
-        bundle = {}
-        # Case-insensitive filesystems resolve a wrong-case name to the file;
-        # require the exact directory entry so the fixed names stay exact.
-        entries = set(os.listdir(directory))
+        _check_names(directory)
+        files = {}
         for name in BUNDLE_FILES:
-            if name not in entries:
-                raise BundleError("Unable to read the case bundle.")
-            if not stat.S_ISREG(os.stat(name, dir_fd=directory,
-                                        follow_symlinks=False).st_mode):
+            info = os.stat(name, dir_fd=directory, follow_symlinks=False)
+            if not stat.S_ISREG(info.st_mode):
                 raise BundleError("Bundle inputs must be regular files.")
             fd = os.open(name, file_flags, dir_fd=directory)
-            try:
-                bundle[name] = _read_fd(fd)
-            finally:
-                os.close(fd)
+            stack.callback(os.close, fd)
+            if not os.path.samestat(info, os.fstat(fd)):
+                raise BundleError("Bundle inputs changed during reading.")
+            files[name] = (fd, _fingerprint(info))
+        bundle = {name: _read_fd(fd) for name, (fd, _) in files.items()}
+        for name, (fd, before) in files.items():
+            current = os.stat(name, dir_fd=directory, follow_symlinks=False)
+            if (before != _fingerprint(os.fstat(fd)) or before != _fingerprint(current)
+                    or len(bundle[name].data) != current.st_size):
+                raise BundleError("Bundle inputs changed during reading.")
         return bundle
 
 
@@ -207,11 +230,10 @@ def _read_windows(parent):
             directory /= part
             stack.enter_context(open_checked(directory, directory=True))
 
-        bundle = {}
-        for name in BUNDLE_FILES:
-            with open_checked(directory / name, directory=False) as fd:
-                bundle[name] = _read_fd(fd)
-        return bundle
+        # Hold all four read-only shares together to deny writers across reads.
+        files = {name: stack.enter_context(open_checked(directory / name, directory=False))
+                 for name in BUNDLE_FILES}
+        return {name: _read_fd(fd) for name, fd in files.items()}
 
 
 def read_bundle(case) -> Dict[str, BundleFile]:
