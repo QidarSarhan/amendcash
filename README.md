@@ -1,5 +1,7 @@
 # AmendCash
 
+<p align="center"><img src="docs/banner.svg" alt="AmendCash traces a payment term change through expected monthly cash."></p>
+
 **Status** · v0.1.0, first public release.
 
 An operational cash scenario based on user-confirmed inputs. Trace one amended payment term to one open invoice and its effect on monthly expected cash in USD. No legal, tax or audit advice.
@@ -14,6 +16,8 @@ python3 -I skills/amendcash/scripts/amendcash.py evidence --demo
 ```
 
 Both commands use the bundled synthetic example under the skill's `examples/demo/`. The fictional example moves the USD 12,000 receipt for INV-104 from May to June 2027. May closing cash moves from USD 18,000 to USD 6,000. June closing cash is USD 18,000 after carrying forward May's delta and adding June's receipt. Ask the finance owner to review the May spending plan. Invoke and time the synthetic demo in your host to measure the installed walkthrough.
+
+<p align="center"><img src="docs/flow.svg" alt="Confirm a term change, trace one open invoice, and compare baseline and scenario cash by month."></p>
 
 For your own case, create `review-bundle/case.json` and its three sibling files using the [input formats](skills/amendcash/references/formats.md). Run private cases yourself in your terminal and decide what to share.
 

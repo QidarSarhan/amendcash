@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="AmendCash links a confirmed term change to one open invoice and compares expected closing cash by month" font-family="Arial,Segoe UI,sans-serif" fill="#221836">
+<style>.slip{animation:post 8s ease-in-out infinite}@keyframes post{50%{transform:translateX(43px)}}@media (prefers-reduced-motion: reduce){.slip{animation:none}}</style>
+<rect width="1200" height="420" fill="#f5f1ff"/>
+<text x="58" y="78" font-size="40" font-weight="700" letter-spacing="-2">AmendCash</text>
+<g stroke="#4b3180" fill="none" stroke-width="2"><path d="M58 111h1084M58 359h1084m-1084 8h1084M406 111v248m388-248v248"/>
+<path stroke-width="4" d="M82 157h105m-105 25h80m-80 25h105M478 161v57h160v-57M870 151v67h176v-67M958 139v89m-88-43h176"/>
+<path fill="#f5f1ff" d="M380 174l26 19-26 19zM768 174l26 19-26 19z"/></g>
+<path class="slip" fill="#544f15" d="M497 143h52l19 19v41h-71z"/>
+<g font-weight="bold" font-size="27"><text x="81" y="275">Amended term</text><text x="472" y="275">Trace one invoice</text><text x="862" y="275">Expected cash</text></g>
+<g font-size="21" fill="#4b3180"><text x="81" y="320">Confirm the change</text><text x="472" y="320">Compare receipt months</text><text x="862" y="320">Baseline and scenario</text></g></svg>

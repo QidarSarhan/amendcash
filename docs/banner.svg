@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="AmendCash traces an amended payment term to expected cash. Synthetic example showing a receipt moving from May to June." font-family="Arial,Segoe UI,sans-serif" fill="#221836">
+<defs>
+<linearGradient id="ledger" x2=".95" y2=".3"><stop stop-color="#fff"/><stop offset=".49" stop-color="#eae2fc"/><stop offset=".5" stop-color="#d6c7f2"/><stop offset=".53" stop-color="#fff"/><stop offset="1" stop-color="#f5f1ff"/></linearGradient>
+<linearGradient id="slip" x2=".5" y2="1"><stop stop-color="#726b20"/><stop offset="1" stop-color="#544f15"/></linearGradient>
+<style>.receipt{animation:post 8s cubic-bezier(.2,.65,.3,1) infinite}@keyframes post{0%,60%,100%{transform:none}75%,85%{transform:translate(-224px,-10px)}}@media (prefers-reduced-motion: reduce){.receipt{animation:none}}</style>
+</defs>
+<rect width="1280" height="640" fill="#f5f1ff"/>
+<g transform="translate(84 132) scale(3)"><path d="M3 8v16h8m12-16h6v16h-9" fill="none" stroke="#4b3180" stroke-width="3"/><path fill="#544f15" fill-rule="evenodd" d="M13 4h7l4 4v12H13Zm3 8v3h5v-3Z"/></g>
+<text x="84" y="348" font-size="96" font-weight="bold" letter-spacing="-5">AmendCash</text>
+<text x="89" y="416" font-size="30">Trace payment timing to expected cash.</text>
+<path stroke="#4b3180" stroke-width="2" d="M90 483h532M90 492h532"/>
+<g transform="translate(701 135)">
+<path fill="#221836" opacity=".15" d="M17 33h478v358H17z"/><path fill="#4b3180" d="M0 0h480v370H0z"/>
+<path fill="url(#ledger)" stroke="#4b3180" stroke-width="2" d="M0 0h480v351H0z"/>
+<path stroke="#4b3180" stroke-width="2" d="M16 91h448M240 0v351M16 275h448m-448 9h448"/>
+<g font-family="Consolas,monospace" font-size="25" text-anchor="middle" fill="#4b3180"><text x="120" y="57">MAY</text><text x="360" y="57">JUNE</text></g>
+<path fill="none" stroke="#4b3180" stroke-width="3" stroke-dasharray="7 6" d="M43 137h130l32 32v67H43z"/>
+<g class="receipt"><path fill="#221836" opacity=".18" d="M280 150h130l32 32v67H280z"/><path fill="url(#slip)" d="M267 137h130l32 32v67H267z"/><path fill="#f2e383" d="M397 137v32h32z"/>
+<text x="348" y="202" text-anchor="middle" font-size="23" fill="#fff">Receipt</text></g>
+<path stroke="#4b3180" stroke-width="6" d="M30 247h190m40 0h190"/>
+<g font-size="19" text-anchor="middle"><text x="120" y="326">Baseline</text><text x="360" y="326">Scenario</text></g>
+<text x="240" y="420" text-anchor="middle" font-family="Consolas,monospace" fill="#544f15" font-size="20" letter-spacing="2">SYNTHETIC EXAMPLE</text></g></svg>
