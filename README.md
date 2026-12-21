@@ -4,6 +4,14 @@
 
 **Status** · v0.1.0, first public release.
 
+## Quick install
+
+```bash
+npx skills add QidarSarhan/amendcash
+```
+
+[![skills.sh](https://skills.sh/b/QidarSarhan/amendcash)](https://skills.sh/QidarSarhan/amendcash)
+
 An operational cash scenario based on user-confirmed inputs. Trace one amended payment term to one open invoice and its effect on monthly expected cash in USD. No legal, tax or audit advice.
 
 ## Quick Start
