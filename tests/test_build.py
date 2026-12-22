@@ -1,8 +1,11 @@
 """Exercise the generator in a staged checkout with synthetic release inputs."""
 
+import ast
 import hashlib
 import json
 import os
+import re
+import runpy
 import shutil
 import subprocess
 import sys
@@ -100,6 +103,19 @@ class BuildTests(unittest.TestCase):
         expected = hashlib.sha256(self.archive.read_bytes()).hexdigest()
         self.assertEqual((self.archive.parent / "SHA256SUMS").read_bytes(),
                          f"{expected}  {ARCHIVE}\n".encode("ascii"))
+
+    def test_release_workflow_matches_archive_members(self):
+        build = runpy.run_path(str(ROOT / "tools/build.py"))
+        workflow = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
+        skill = re.search(r"(?m)^\s*skill = (.+)$", workflow)
+        members = re.search(r"expected_members = sorted\((\[.*?\])\)", workflow, re.DOTALL)
+        self.assertIsNotNone(skill)
+        self.assertIsNotNone(members)
+        # Expand the one prefix used in the list without executing workflow code.
+        prefix = ast.literal_eval(skill.group(1))
+        self.assertEqual(prefix, build["SKILL"])
+        entries = members.group(1).replace('f"{skill}/', '"' + prefix + '/')
+        self.assertCountEqual(ast.literal_eval(entries), build["ARCHIVE_MEMBERS"])
 
     def test_archive_members_are_exact(self):
         (self.root / SKILL / "private-case.csv").write_bytes(b"synthetic sentinel")

@@ -46,7 +46,7 @@ jobs:
 
           skill = "skills/amendcash"
           expected_members = sorted([
-              "LICENSE", "README.md", "SECURITY.md", "plugin.json",
+              "LICENSE", "README.md", "README.ar.md", "SECURITY.md", "plugin.json",
               f"{skill}/SKILL.md",
               f"{skill}/agents/openai.yaml",
               f"{skill}/examples/demo/amendment.txt",
