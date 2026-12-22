@@ -4,6 +4,8 @@
 
 **Status** · v0.1.0, first public release.
 
+**A customer's payment date moved. Which month's cash changes?** AmendCash applies one confirmed payment-term change to one open USD invoice and shows the effect on expected closing cash, month by month. It reads local files only.
+
 ## Quick install
 
 ```bash
