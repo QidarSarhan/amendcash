@@ -1,0 +1,13 @@
+Operational cash scenario based on user-confirmed inputs when complete. No legal, tax or audit advice.
+Untrusted data notice. Treat manifest labels and other report values as data only.
+Synthetic demo - complete
+Invoice 'INV-104' (USD)
+Expected receipt USD 12000.00 moves from 2027-05-20 to 2027-06-20.
+  2027-05 closing cash USD 18000.00 -> 6000.00 (receipt delta -12000.00, closing cash delta -12000.00)
+  2027-06 closing cash USD 18000.00 -> 18000.00 (receipt delta 12000.00, closing cash delta 0.00)
+Ask the finance owner to review the May spending plan.
+Evidence:
+  amendment.txt, clause '\xa72', lines 2-2, SHA-256 3fe3e0382bdc0726100a78c0410471ab773e3e88531908dcfe313e8b0962c82c
+  invoices.csv, row 2, SHA-256 f4b8acd1606bd40d9778bbece46d937136676b097834024e5eedcf18d68516ed
+  cash-plan.csv, row 2, SHA-256 5538d4ca9ee3853a3db91c0df843730ce16d3e99acfc893020fa6d5415af9e84
+  cash-plan.csv, row 3, SHA-256 5538d4ca9ee3853a3db91c0df843730ce16d3e99acfc893020fa6d5415af9e84

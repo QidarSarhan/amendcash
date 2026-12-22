@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="64" viewBox="0 0 320 64" role="img" aria-labelledby="title">
-  <title id="title">AmendCash</title>
-  <rect width="320" height="64" fill="#F5F1FF"/><g transform="translate(10 8) scale(1.5)"><path d="M3 8v16h8m12-16h6v16h-9" fill="none" stroke="#4B3180" stroke-width="3"/><path fill="#544F15" fill-rule="evenodd" d="M13 4h7l4 4v12H13Zm3 8v3h5v-3Z"/></g><text x="69" y="43" fill="#221836" font-family="Arial, 'Segoe UI', sans-serif" font-weight="700" font-size="32" letter-spacing="-.045em">AmendCash</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 227 44"><path d="M5 13 22 4l17 9-17 9Z" fill="#ffb45b"/><path d="m5 21 17 9 17-9M5 29l17 9 17-9" fill="none" stroke="#ffb45b" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(51)"><text x="0" y="34" font-family="Segoe UI,Arial,sans-serif" font-size="31" font-weight="700" letter-spacing="-1.3" fill="#fffaf0">AmendCash</text></g></svg>

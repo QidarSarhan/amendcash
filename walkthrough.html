@@ -1,96 +1,280 @@
-<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AmendCash · Offline walkthrough</title><style>:root{--paper:#F5F1FF;--ink:#221836;--primary:#4B3180;--accent:#544F15;--success:#28614D;--warning:#79500E;--danger:#922F4F;--radius-sheet:0px;--radius-control:1px;--radius-feature:3px;--shadow-registration:0 3px 0 var(--ink);--shadow-none:none;--space-xs:4px;--space-sm:12px;--space-md:24px;--space-lg:36px;--space-xl:60px;--display:Arial, 'Segoe UI', sans-serif;--body:'Segoe UI', system-ui, sans-serif;--data:Consolas, 'Courier New', monospace;--arabic:Tahoma, Arial, sans-serif;--weight-display:700;--weight-body:400;--weight-label:600;--tracking-display:-.045em;--tracking-arabic:normal;--ease-signature:cubic-bezier(.2,.65,.3,1);--ease-control:ease-out;--time-response:140ms;--time-signature:1450ms;--time-reduced:0ms;--numerals:lining-nums tabular-nums;--repeat:1;}
-@media(prefers-color-scheme:dark){:root{--paper:#211831;--ink:#F7EFFF;--primary:#CEB2FF;--accent:#F2E383;--success:#A5DFC1;--warning:#FFD18A;--danger:#FFACC8;}}
-*{box-sizing:border-box} [hidden]{display:none!important} html{color-scheme:light dark} body{margin:0;background:var(--paper);color:var(--ink);font:var(--weight-body) 1rem/1.55 var(--body);overflow-wrap:anywhere}
-html[lang=ar] body{font-family:var(--arabic);letter-spacing:var(--tracking-arabic)} h1,h2,h3{font-family:var(--display);font-weight:var(--weight-display);line-height:1.12;margin-block:.15em .5em} html[lang=ar] :is(h1,h2,h3){font-family:var(--arabic);line-height:1.45;letter-spacing:normal}
-h1{font-size:clamp(2.25rem,6vw,4.5rem);letter-spacing:var(--tracking-display);max-inline-size:16ch} h2{font-size:clamp(1.55rem,3.4vw,2.5rem)} p{max-inline-size:72ch}
-a{color:var(--primary);text-underline-offset:.2em} :focus-visible{outline:3px solid var(--accent);outline-offset:3px} summary,input,select,textarea,button,.button,.mast a{min-block-size:44px} button,a.button,select,input:not([type=checkbox]):not([type=radio]),textarea{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--primary);border-radius:var(--radius-control);padding:.5rem .8rem;max-inline-size:100%}
-button,.button,summary{cursor:pointer} button,.button{display:inline-flex;align-items:center;justify-content:center;font-weight:var(--weight-label)} button:hover,.button:hover{box-shadow:var(--shadow-registration)} .primary,button[type=submit]{background:var(--primary);color:var(--paper)} button:disabled{cursor:default;opacity:1;border-style:dashed} summary{padding-block:.55rem;font-weight:var(--weight-label)} textarea{display:block;inline-size:100%;min-block-size:8rem} label{display:block} input[type=checkbox],input[type=radio]{accent-color:var(--primary);inline-size:1.2rem;block-size:1.2rem;flex:none;margin:0}
-.wrap{inline-size:min(100% - 2rem,70rem);margin-inline:auto} .mast{border-block-end:1px solid var(--primary)} .mast nav,.actions,.links,.button-row{display:flex;gap:.75rem 1.25rem;align-items:center;flex-wrap:wrap} .mast nav{justify-content:space-between;padding-block:.55rem} .mast a{display:inline-flex;align-items:center} .brand img{display:block;width:clamp(10rem,24vw,14rem);height:auto} .skip{position:absolute;inset-inline-start:1rem;inset-block-start:.2rem;transform:translateY(-160%);background:var(--paper);z-index:2;padding:.5rem} .skip:focus{transform:none}
-.hero{padding-block:var(--space-xl);align-items:center} .lead{font-size:clamp(1.05rem,2vw,1.3rem)} .eyebrow,.meta,.v5-kicker{color:var(--primary);font-weight:var(--weight-label)} .scene{margin:0;min-inline-size:0} .scene svg{display:block;inline-size:100%;height:auto} .scene figcaption{padding-block:.7rem} .scene:not(.in-view) svg *{animation-play-state:paused} .scene .replay{margin-block-start:.4rem}
-main>section{margin-block:var(--space-xl);border-block-start:2px solid var(--primary);padding-block-start:var(--space-lg)} .v5-grid,.rule-change,.evidence-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:var(--space-md)} .v5-grid article,.rule-change>div,.evidence-pair>div,.game-case{border:1px solid var(--primary);border-radius:var(--radius-feature);padding:var(--space-md);min-inline-size:0}
-.v5-demo,.v5-input,.v5-controls,.practice-fields{display:grid;gap:var(--space-sm)} .v5-input,.v5-controls,.practice-fields{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));align-items:end} .v5-output,.demo-result{min-block-size:8rem;padding:var(--space-md);border-inline-start:3px solid var(--accent)} .trace details,.v5-faq details,main>section details{border-block-end:1px solid var(--primary)} .outside,.gap{border-inline-start:3px dashed var(--accent);padding-inline-start:.75rem} .finding{padding-inline-start:1rem}
-bdi,code,pre,.data,td{font-variant-numeric:var(--numerals)} code,pre,.data{font-family:var(--data)} pre{white-space:pre-wrap;border:1px solid var(--primary);padding:.8rem} table{inline-size:100%;border-collapse:collapse} th,td{text-align:start;padding:.45rem;border-block-end:1px solid var(--primary);vertical-align:top} .table-scroll,.bo-table{overflow-x:auto} .table-scroll:focus-visible,.bo-table:focus-visible{outline-offset:-3px}
-.check-row,.choice{display:flex;align-items:center;gap:.7rem;min-block-size:44px;padding:.35rem .5rem} .practice-fields{margin-block:1rem} .practice-fields input{display:block;inline-size:100%} fieldset{border:1px solid var(--primary);min-inline-size:0;margin-block:1rem} legend{font-weight:var(--weight-label)} .mk-footer{border-block-start:1px solid var(--primary);padding-block:1.4rem;font-size:.88rem} .mk-footer p{margin-block:.35rem} .game-feedback{border-inline-start:3px solid var(--accent);padding-inline-start:1rem} .game-readout{font-family:var(--data);font-variant-numeric:var(--numerals)}
-#blue-ocean{--blue-ocean-text:var(--ink);--blue-ocean-border:var(--primary)} #blue-ocean .bo-s0{stroke:var(--primary)} #blue-ocean .bo-s1{stroke:var(--accent)} #blue-ocean .bo-card{border-radius:var(--radius-feature)}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important} .replay{display:none!important}}
-.hero{display:grid;grid-template-columns:1fr;gap:var(--space-md)} .hero h1{max-inline-size:24ch;border-block-end:4px double var(--primary);padding-block-end:.33em} .ledger-hero{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-md);align-items:center} .scene svg{border-inline:2px solid var(--primary)} .cash-ledger tr:last-child{border-block-start:4px double var(--primary)} .cash-ledger td{font-family:var(--data)} .receipt-label{display:inline-block;padding:.45rem 1rem;background:#F2E383;color:#221836;clip-path:polygon(0 0,calc(100% - 13px) 0,100% 13px,100% 100%,0 100%)} .game-case{border-block:4px double var(--primary)} .playing .receipt{animation:post 760ms var(--ease-signature) 280ms var(--repeat) both} .playing .finish{animation:reveal calc(var(--time-signature) - 1040ms) var(--ease-signature) 1040ms var(--repeat) both} @keyframes post{from{transform:translateX(0)}to{transform:translateX(264px)}} @media(max-width:44rem){.ledger-hero{grid-template-columns:1fr}}
-@keyframes reveal{from{opacity:0}to{opacity:1}}
-</style></head><body><main class="wrap"><h1>AmendCash</h1><section id="demo" aria-labelledby="demo-title"><p class="eyebrow">Synthetic walkthrough · expected output</p><h2 id="demo-title">Follow the receipt into June</h2><p>The operator confirms that the amendment moves the receipt from May to June. The May baseline already includes the receipt.</p><p><bdi dir="ltr">INV-104 · USD 12,000</bdi></p><p><bdi dir="ltr">2027-05-20 → 2027-06-20</bdi></p><div class="v5-controls" hidden><button id="apply" class="primary" type="button">Apply fictional timing change</button><button id="pending" type="button">Check an unconfirmed case</button></div><p id="demo-status" role="status"></p><p id="ready-note" hidden>Review the sample, compare the balances, then inspect the evidence.</p><div class="demo-result" id="cash-outcome"><table class="cash-ledger"><caption>Expected closing cash (USD)</caption><thead><tr><th scope="col">Timing</th><th scope="col">May 2027</th><th scope="col">June 2027</th></tr></thead><tbody><tr><th scope="row">Baseline</th><td><bdi dir="ltr">18,000</bdi></td><td><bdi dir="ltr">18,000</bdi></td></tr><tr><th scope="row">May change carried forward</th><td><bdi dir="ltr">−12,000</bdi></td><td><bdi dir="ltr">−12,000</bdi></td></tr><tr><th scope="row">June receipt</th><td><bdi dir="ltr">0</bdi></td><td><bdi dir="ltr">+12,000</bdi></td></tr><tr><th scope="row">Amended</th><td><bdi dir="ltr">6,000</bdi></td><td><bdi dir="ltr">18,000</bdi></td></tr></tbody></table><p>Ask the finance owner to review the May spending plan.</p><details><summary>Why does June close at USD 18,000?</summary><div class="evidence-pair"><div><strong>May carry</strong><p>The May row of <bdi dir="ltr">cash-plan.csv</bdi> includes the receipt. Subtract USD 12,000 in May and carry that change into June.</p></div><div><strong>June receipt</strong><p>The June row has no baseline receipt. Post USD 12,000 there after applying the May carry.</p></div></div><p>Evidence trail · <bdi dir="ltr">amendment.txt:2 (§2) → invoices.csv:2 (INV-104) → cash-plan.csv:2–3</bdi></p></details></div></section><section id="checklist" aria-labelledby="check-title"><h2 id="check-title">Amendment review checklist</h2><fieldset><legend>Review steps</legend><label class="check-row"><input type="checkbox"><span>Confirm the amendment, applicability and dates.</span></label><label class="check-row"><input type="checkbox"><span>Match one open invoice and its USD amount.</span></label><label class="check-row"><input type="checkbox"><span>Check whether the baseline already includes the receipt.</span></label><label class="check-row"><input type="checkbox"><span>Ask the finance owner to review the affected spending plan.</span></label></fieldset><div id="card-tools" hidden><h3>Practice sample</h3><p>Use fictional details. Saving is optional and stays on this device. Clear any field to omit it from the card.</p><div class="practice-fields"><label>Made-up invoice label<input type="text" dir="auto" maxlength="100" autocomplete="off"></label><label>Original sample date<input type="text" dir="auto" maxlength="100" autocomplete="off"></label><label>Revised sample date<input type="text" dir="auto" maxlength="100" autocomplete="off"></label></div><label>Plain-text card preview<textarea id="card-preview" readonly></textarea></label><p class="button-row"><button type="button" id="save-card">Save on this device</button><button type="button" id="delete-card">Delete saved card</button><button type="button" id="export-card">Download text card</button></p><p id="card-status" role="status"></p></div></section></main><footer class="wrap mk-footer">OmniMesh</footer><script>(function runWalkthrough(product, ar) {
-  const L=(en,a)=>ar?a:en;
-  const byId=id=>document.getElementById(id);
-  const status=byId('demo-status');
-  const cash=byId('cash-outcome');
-  const release=byId('release-results');
-  if (cash) {
-    cash.hidden=true;
-    byId('ready-note').hidden=false;
-    document.querySelector('.v5-controls').hidden=false;
-    byId('apply').onclick=()=>{
-      cash.hidden=false;
-      byId('ready-note').hidden=true;
-      status.textContent=L('Expected amended closing cash: May USD 6,000, June USD 18,000.','الرصيد المتوقع بعد التعديل: 6,000 دولار في مايو و18,000 دولار في يونيو.');
-    };
-    byId('pending').onclick=()=>{
-      cash.hidden=true;
-      byId('ready-note').hidden=true;
-      status.textContent=L('Needs review. Confirm applicability, dates and baseline inclusion before showing financial results.','تحتاج الحالة إلى مراجعة. أكّد انطباق التعديل والتواريخ ووجود التحصيل في الخطة الأساسية قبل عرض النتائج المالية.');
-    };
-  }
-  if (release) {
-    const controls=byId('release-controls');
-    for (const result of release.children) result.hidden=true;
-    controls.hidden=false;
-    controls.onclick=(event)=>{
-      const button=event.target.closest('button[data-stage]');
-      if (!button) return;
-      const stage=Number(button.dataset.stage);
-      Array.from(release.children).forEach((result,i)=>{result.hidden=i!==stage;});
-      controls.querySelectorAll('button').forEach((control)=>control.setAttribute('aria-pressed',String(control===button)));
-      status.textContent=stage ? L('Four records reviewed. One historical coverage gap remains.','رُوجعت أربعة سجلات وبقيت فجوة تاريخية واحدة.') :
-        L('Four records need review. The date-format check is unrelated.','تحتاج أربعة سجلات إلى مراجعة. فحص تنسيق التاريخ غير مرتبط بالتغيير.');
-    };
-  }
-  const section=byId('checklist');
-  const checks=Array.from(section.querySelectorAll('input[type=checkbox]'));
-  const fields=Array.from(section.querySelectorAll('input[type=text]'));
-  const preview=byId('card-preview');
-  const cardStatus=byId('card-status');
-  const key=product+'-review-card-v1';
-  function update() {
-    preview.value=[L('Practice sample','مثال للتدرّب'), ...checks.map(box=>(box.checked?'[x] ':'[ ] ')+box.nextElementSibling.textContent),
-      ...fields.filter(field=>field.value.trim()).map(field=>field.parentElement.firstChild.textContent+' · '+field.value.trim())].join('\n');
-  }
-  try {
-    const saved=JSON.parse(localStorage.getItem(key));
-    if (saved && Array.isArray(saved.checks) && Array.isArray(saved.fields)) {
-      checks.forEach((box,i)=>{box.checked=saved.checks[i]===true;});
-      fields.forEach((field,i)=>{field.value=String(saved.fields[i]??'').slice(0,100);});
-    }
-  } catch {}
-  section.addEventListener('input',update);
-  byId('save-card').onclick=()=>{
-    try {
-      localStorage.setItem(key,JSON.stringify({checks:checks.map(box=>box.checked),fields:fields.map(field=>field.value)}));
-      cardStatus.textContent=L('Saved on this device.','حُفظت على هذا الجهاز.');
-    } catch { cardStatus.textContent=L('Saving is unavailable. You can download the text card.','يتعذّر الحفظ. يمكنك تنزيل البطاقة النصية.'); }
-  };
-  byId('delete-card').onclick=()=>{
-    try {
-      localStorage.removeItem(key);
-      checks.forEach(box=>{box.checked=false;});
-      fields.forEach(field=>{field.value='';});
-      update();
-      cardStatus.textContent=L('Saved card deleted.','حُذفت البطاقة المحفوظة.');
-    } catch { cardStatus.textContent=L('This browser blocked access to saved cards.','حظر المتصفح الوصول إلى البطاقات المحفوظة.'); }
-  };
-  byId('export-card').onclick=()=>{
-    const url=URL.createObjectURL(new Blob([preview.value],{type:'text/plain;charset=utf-8'}));
-    const link=document.createElement('a');
-    link.href=url;
-    link.download=product+'-practice.txt';
-    link.click();
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
-  };
-  update();
-  byId('card-tools').hidden=false;
-})("amendcash",false);</script></body></html>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AmendCash · Offline walkthrough</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src 'self'; font-src 'self'; style-src 'sha256-8cbHcwDg3zEKzlrhBBVtdnQ9znXe3R/vMxT4NSmUj2o='; script-src 'sha256-d2QUPtFUe8BIDaE3jNdpwjvzj4IDvCs6DhVAciVcM+k='"><style>/* AmendCash — date leaves and monthly balances */
+:root{color-scheme:dark;--night:#18172b;--surface:#22213a;--line:#403e5d;--paper:#fffaf2;--soft:#cbc9dd;--gold:#ffb45b;--lav:#c1baff;--mono:Consolas,"Courier New",monospace;font:17px/1.6 "Segoe UI",Arial,sans-serif;color:var(--paper);background:var(--night)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body,figure,h1,h2,h3,h4,p,fieldset{margin:0}
+body{overflow-wrap:anywhere;display:flow-root;background:radial-gradient(ellipse 46% 580px at 73% 315px,#302b51,transparent)}
+html[dir=rtl] body{background-position:center;font-family:Tahoma,Arial,sans-serif;line-height:1.9;background-image:radial-gradient(ellipse 46% 580px at 27% 315px,#302b51,transparent)}
+html[dir=rtl] :is(h1,h2,h3,h4,.badge,.entryname){letter-spacing:normal;line-height:1.55}
+a{color:var(--lav);text-underline-offset:.2em}
+a:hover,summary:hover{color:var(--gold)}
+button,input,textarea{font:inherit;color:inherit}
+button,a.button,summary{cursor:pointer}
+button,.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:10px;border:1px solid #65617f;font-size:.94rem;font-weight:600;line-height:1.4;background:transparent;color:var(--paper);min-height:46px;padding:10px 18px;text-decoration:none;transition:background-color .15s,border-color .15s}
+button:hover,.button:hover{background:#373451;border-color:var(--lav);color:var(--paper)}
+.primary,#save-card,button[type=submit]{background:var(--gold);border-color:var(--gold);color:#211929}
+:is(.primary,#save-card,button[type=submit]):hover{background:#ffca86;border-color:#ffca86;color:#171329}
+:focus-visible{outline:3px solid #ffe493;outline-offset:4px}
+main:focus{outline:none}
+.skip,.sr{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{inline-size:auto;block-size:auto;clip-path:none;z-index:10;background:var(--night);inset:12px auto auto 12px;padding:10px}
+.wrap{width:min(1184px,88%);margin-inline:auto}
+.ico{width:1.2em;height:1.2em;flex:none}
+.mast{position:relative;z-index:2;border-bottom:1px solid #ffffff1c}
+.mast nav,.mast a,#navlinks,.actions,.button-row,.trace-head,.trace-title,.entryname,#states{display:flex;align-items:center}
+.mast nav{height:84px;justify-content:space-between;gap:36px}
+.mast a{min-height:44px;text-decoration:none;color:var(--soft);font-size:.94rem;font-weight:500}
+.mast a:hover{color:var(--gold)}
+.brand img{width:191px;height:auto;display:block}
+#navlinks{gap:36px;margin-inline-start:auto}
+.lang{gap:9px;border-inline-start:1px solid var(--line);padding-inline-start:32px;font-family:"Segoe UI",Tahoma,sans-serif}
+#menu{display:none}
+.hero{display:grid;grid-template-columns:1.02fr 1fr;align-items:center;padding-block:42px 46px;min-height:544px}
+.intro{position:relative;z-index:1}
+h1,h2,h3,h4{line-height:1.16;letter-spacing:-.038em}
+h1{font-size:clamp(3rem,5.42vw,4.75rem);line-height:1.055;letter-spacing:-.058em;font-weight:700}
+h1 span{color:var(--gold)}
+[dir=rtl] .intro h1{font-size:clamp(2rem,3.42vw,3.04rem);line-height:1.42}
+.intro p{margin:24px 0 33px;color:var(--soft);font-size:clamp(1.05rem,1.5vw,1.24rem);line-height:1.55;max-width:480px}
+[dir=rtl] .intro p{line-height:1.9}
+.actions,.button-row{gap:14px;flex-wrap:wrap}
+.actions .button{padding:15px 23px;font-size:1rem}
+.actions .primary .ico{margin-inline-start:5px}
+.code,.redo,.down,.world{direction:ltr}
+.art{position:relative;direction:ltr}
+.calendar{display:block;width:105%;margin-left:-2.5%;overflow:visible;direction:ltr}
+.calendar text{direction:ltr;unicode-bidi:isolate}
+#replay{position:absolute;inset:auto 0 0 auto;padding:8px;color:var(--soft);border:0;width:44px;min-height:44px;border-radius:50%}
+#replay:hover{color:var(--gold)}
+@media(prefers-reduced-motion:no-preference){
+ .animate .sweep,.animate .circle{stroke-dasharray:760;animation:draw .78s .2s ease-out both}
+ .animate .circle{animation-delay:.81s;animation-duration:.65s}
+ .animate .tip{animation:ink .25s .36s both}
+ .animate .arrive{transform-origin:130px 0;animation:flip .65s .35s cubic-bezier(.19,.72,.28,1.15) both}
+ .animate .slip{animation:stub .48s .77s ease-out both}
+ #cash-outcome:not([hidden]) .cash tbody tr:last-child td{animation:settle .45s ease-out}
+}
+@keyframes draw{from{stroke-dashoffset:760}to{stroke-dashoffset:0}}
+@keyframes flip{from{opacity:0;transform:translate(-36px,-44px) skewX(-4deg) scaleY(.6)}to{opacity:1;transform:none}}
+@keyframes stub{from{transform:translate(-12px,22px);opacity:0}}
+@keyframes ink{from{opacity:0}}
+@keyframes settle{from{background:#ffb45b26}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#replay{display:none}}
+h2{font-size:clamp(1.65rem,2.45vw,2.2rem)}
+h3{font-size:1.25rem;letter-spacing:-.02em}
+h4{font-size:1.1rem}
+.trace{border-radius:22px;background:var(--surface);border:1px solid #474462;box-shadow:0 14px 45px #0b08242e;padding:0 clamp(24px,3.1vw,46px) 22px}
+.trace-head{gap:16px;justify-content:space-between;padding:31px 0 28px;flex-wrap:wrap}
+.trace-title{gap:17px;flex-wrap:wrap}
+.trace-title h2{font-size:1.8rem}
+.badge{border-radius:6px;background:#393655;color:#d6d0ff;font-size:.77rem;font-weight:600;padding:4px 10px;letter-spacing:.01em}
+#states{background:#17162a;padding:5px;border-radius:11px;gap:4px}
+#states button{border:none;min-height:39px;gap:6px;font-size:.88rem;padding:8px 16px;border-radius:7px;color:var(--soft)}
+#states button[aria-pressed=true]{color:#201e35;background:var(--lav)}
+#states button[aria-pressed=false] .ico{display:none}
+.entries{border-block:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:30px 0}
+.entry{position:relative;display:grid;gap:5px;justify-content:start;padding-inline-start:clamp(10px,4vw,60px)}
+.entry:first-child{padding:0}
+.entry+.entry{border-inline-start:1px solid var(--line)}
+.entry+.entry::before{content:"→";color:var(--lav);background:var(--surface);position:absolute;inset-inline-start:-17px;top:calc(50% - 17px);height:34px;width:34px;text-align:center;font:24px/34px Arial}
+[dir=rtl] .entry+.entry::before{content:"←"}
+.entryname{gap:9px;color:var(--lav);font-weight:500;font-size:.95rem}
+.entryname .ico{width:21px;height:21px}
+.entry strong{font-size:clamp(1.08rem,1.59vw,1.38rem);font-weight:600;letter-spacing:-.025em}
+[dir=rtl] .entry strong{letter-spacing:0;font-size:1.15rem}
+pre,code,.data,.game-readout{font-family:var(--mono);font-variant-numeric:tabular-nums}
+code{color:#d2ccff}
+.entry code{font-size:.86rem;color:#b9b5ce;justify-self:start}
+#ready-note{padding:30px 0}
+#ready-note h3,.takeaway strong{color:var(--gold)}
+#ready-note p{margin:12px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td,caption{text-align:start;padding:12px 8px;border-bottom:1px solid var(--line)}
+caption{font-weight:600;padding:25px 0 12px;color:var(--paper)}
+th{font-weight:500}
+.cash tr>*{width:33.33%;padding-inline:0}
+.cash thead,.cash tbody th{color:var(--soft)}
+.cash tr>:not(:first-child){text-align:end}
+.cash td{font-family:var(--mono);font-size:1.07rem}
+.cash tbody tr:last-child>*{font-weight:700;font-size:1.23rem;color:var(--paper)}
+.cash tbody tr:last-child td:nth-child(2){color:var(--gold)}
+.takeaway{padding:24px 0;color:#ffe0b4}
+details{border-top:1px solid var(--line)}
+summary{padding:17px 0;min-height:44px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--lav);font:23px/1.1 Arial}
+details[open]>summary:after{content:"−"}
+details p{padding-block-end:22px;color:var(--soft)}
+pre{font-size:.88rem;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;background:#121123;padding:20px;border:1px solid var(--line);border-radius:10px;color:#e5e2fc;text-align:left}
+.content{margin-block-start:38px}
+.content>section{border-bottom:1px solid var(--line);padding-block:54px}
+#use,#limits,#faq,#strategy{display:grid;grid-template-columns:30% 1fr;column-gap:7%}
+#faq h2{grid-row:1/3}
+#faq details{grid-column:2}
+#faq details:first-of-type{border-top:0}
+#faq details:first-of-type summary{padding-top:0}
+.content p,.content ul,.content ol,dd,.game p{color:var(--soft)}
+.content p+p,.content div>h3:not(:first-child){margin-top:18px}
+.content ol{padding-inline-start:1.3rem}
+li+li{margin-top:8px}
+.files{font-size:.94rem}
+.files a{display:inline-block}
+#checklist h2,#blue-ocean h2{margin-bottom:24px}
+.sheet{display:grid;grid-template-columns: .85fr 1.15fr;gap:36px;margin:30px 0 18px}
+fieldset{border:0;padding:0}
+legend{font-size:1.22rem;font-weight:600;margin-bottom:12px;padding:0}
+label{display:block;font-weight:500}
+.check-row,.choice{display:flex;align-items:center;gap:13px;border-bottom:1px solid var(--line);padding:15px 0;cursor:pointer}
+input[type=checkbox],input[type=radio]{width:20px;height:20px;flex:none;accent-color:var(--gold);margin:0}
+.check-row:has(:checked),.choice:has(:checked){color:var(--gold)}
+input[type=text],textarea{display:block;width:100%;margin-top:6px;padding:9px 11px;background:#16152a;border:1px solid #787393;border-radius:8px}
+textarea{min-height:150px;line-height:1.65}
+#card-tools{background:var(--surface);padding:26px;border-radius:16px}
+#card-tools p{margin-top:15px}
+.practice-fields{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-block:16px;align-items:end}
+#card-tools label,.button-row button{font-size:.86rem}
+#card-tools .button-row{gap:8px}
+.button-row button{padding:10px 13px}
+#card-status:empty{display:none}
+#play{display:grid;grid-template-columns:1fr auto;gap:10px 40px;align-items:center}
+#play .button{grid-column:2;grid-row:1/3}
+#blue-ocean p{max-width:80ch}
+#blue-ocean>h3{margin:36px 0 16px}
+.bo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.bo-card{border-top:1px solid var(--line);padding-top:20px}
+.bo-card h4,#strategy h3{color:var(--lav)}
+.bo-card ul{padding-inline-start:20px}
+.bo-table{margin-block-start:15px}
+.bo-table table{font-size:.88rem}
+.bo-table th:first-child{width:38%}
+.bo-table td,.bo-table th:not(:first-child){text-align:center}
+.bo-table td:nth-child(2){color:var(--gold);font-weight:700}
+figcaption,.mk-footer{color:var(--soft);font-size:.94rem}
+.mk-footer{display:flex;justify-content:space-between;padding:35px 0 44px;gap:16px;flex-wrap:wrap}
+section,h3[id]{scroll-margin-top:22px}
+.offline h1,.game h1{font-size:clamp(2rem,4vw,3rem);margin-block:38px 28px}
+.game main,.game nav{max-width:840px}
+.game-brand{width:170px;display:block;margin-top:42px}
+.game main{padding-bottom:80px}
+.game .button-row,.game-case,.game #next,#game-feedback h3{margin-top:25px}
+.game-case{border-radius:18px;padding:clamp(16px,3vw,34px);background:var(--surface);border:1px solid var(--line)}
+.game-case h2{margin-bottom:18px}
+.game fieldset{margin-top:22px}
+.game .receipt-label,#clock,#game-status{color:var(--gold);font-weight:600;margin-block:12px}
+.game .choice{padding:10px 0}
+.game button[type=submit]{margin-top:20px}
+.game [inert]{opacity:.55}
+.game #game-feedback{color:var(--soft)}
+.game #game-feedback ul{padding-inline-start:20px}
+@media(max-width:1050px){
+.wrap{width:91%}.hero{min-height:460px}.mast nav{gap:20px}#navlinks{gap:22px}.lang{padding-inline-start:18px}
+.actions .button{font-size:.94rem;padding:13px 17px}.intro p{font-size:1.03rem;max-width:390px}
+.bo-grid{grid-template-columns:1fr 1fr}.sheet{grid-template-columns:1fr}.entry strong{font-size:1.01rem}
+}
+@media(max-width:820px){
+.wrap{width:90%}.mast nav{height:70px;gap:12px}.brand img{width:159px}.lang{margin-inline-start:auto;border:0;padding:0;gap:6px}
+#menu{display:inline-flex;order:3;min-height:44px;width:44px;padding:9px;border-color:var(--line)}
+#navlinks{display:none;position:absolute;top:100%;inset-inline:0;box-shadow:0 18px 22px #130e2355;background:#211f39;border-bottom:1px solid #595373;padding:10px 5% 18px}
+#navlinks.open{display:grid;gap:2px}
+.hero{grid-template-columns:1fr;gap:16px;padding:44px 0 26px}
+.intro p{max-width:510px;margin-block:17px 24px}.art{width:min(100%,500px);margin:auto}
+.calendar{width:100%;margin:0}.intro h1{font-size:clamp(2rem,9.65vw,4rem)}
+[dir=rtl] .intro h1{font-size:clamp(1.6rem,6.7vw,3rem)}
+.trace{padding-inline:22px}.trace-head{padding:23px 0}.trace-title h2{font-size:1.52rem}
+.entry{padding-inline-start:22px}.entryname{gap:5px;font-size:.83rem}.entry strong,[dir=rtl] .entry strong{font-size:.95rem}
+.entry code{font-size:.78rem}
+#use,#limits,#faq,#strategy,#play{display:block}.content>section{padding-block:36px}.content h2{margin-bottom:20px}
+#play .button{margin-top:18px}.content{margin-block-start:8px}
+.bo-table table,.bo-table tbody,.bo-table tr,.bo-table caption{display:block}
+.bo-table thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.bo-table tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-bottom:20px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.bo-table tr th:first-child{width:auto;grid-column:1/-1;font-weight:600}
+.bo-table td,.bo-table th{padding:4px 0;text-align:start;border:none}
+.bo-table td:before{content:attr(data-name);display:block;color:var(--soft);font-weight:400;font-size:.81rem}
+.bo-table caption{margin-bottom:12px}
+}
+@media(max-width:620px){
+:root{font-size:16px}.mast nav{gap:8px}.brand img{width:147px}
+.actions{gap:10px}.actions .button{padding:12px 14px;gap:7px;font-size:.92rem}
+.hero{padding-top:39px}.intro p{font-size:1.04rem;line-height:1.55}
+.trace{padding-inline:18px;border-radius:16px}
+.trace-head{gap:18px}.trace-title{gap:11px}.badge{font-size:.73rem;padding:4px 7px}
+#states{width:100%}#states button{flex:1;padding-inline:4px;font-size:.88rem;min-height:42px}
+.entries{display:grid;grid-template-columns:1fr;padding:20px 0;gap:23px}
+.entry,.entry:first-child{padding:0;padding-inline-start:39px;gap:2px}
+.entry+.entry{border:0}.entry+.entry:before,[dir=rtl] .entry+.entry:before{content:"";inset-inline-start:10px;top:-72px;width:1px;height:60px;background:var(--line)}
+.entryname{font-size:.96rem}.entryname .ico{position:absolute;inset-inline-start:0;top:2px}
+.entry strong,[dir=rtl] .entry strong{font-size:1.09rem}.entry code{font-size:.87rem}
+.cash{font-size:.85rem}.cash td,.cash tbody tr:last-child>*{font-size:.96rem}
+.cash tr>:first-child{width:41%}.cash tr>:not(:first-child){width:29.5%}
+.cash caption{font-size:.94rem}.cash th[scope=row]{padding-inline-end:6px}
+.bo-grid,.practice-fields{grid-template-columns:1fr;gap:14px}
+.sheet{gap:24px}#card-tools{padding:18px}
+#card-tools label,.button-row button{font-size:.94rem}
+.button-row{gap:10px}#card-tools .button-row button{width:100%}
+pre{font-size:.82rem;padding:13px}.game th,.game td{padding-inline:3px}
+.game .button-row button{flex:1}
+.mk-footer{font-size:.85rem}.game h1{margin:22px 0 12px}
+}
+@media(max-width:365px){.lang svg{display:none}.actions .button{font-size:.84rem;padding-inline:10px}.brand img{width:136px}.trace{padding-inline:13px}.trace-title{gap:7px}}
+</style></head><body class="offline"><main><h1 class="wrap">AmendCash</h1><section id="demo" class="wrap trace" aria-labelledby="demo-title">
+<div class="trace-head"><div class="trace-title"><h2 id="demo-title">Payment trace</h2><span class="badge">Synthetic demo</span></div>
+<div id="states" role="group" aria-label="Review state" hidden><button id="apply" aria-pressed="true"><svg class="ico check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5L20 6"/></svg>Confirmed</button><button id="pending" aria-pressed="false">Pending review</button></div></div>
+<div class="entries" id="table-caption-1">
+<div class="entry"><div class="entryname"><svg class="ico term" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v4M5 3v18h7M14 3v5h5M9 10h3m-3 4h3m3 4 5-5 2 2-5 5-3 1Z"/></svg>Amendment · §2</div><strong>May 20 → Jun 20, 2027</strong><code dir="ltr">amendment.txt:2</code></div>
+<div class="entry"><div class="entryname"><svg class="ico bill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21ZM9 8h6m-6 4h6m-6 4h2"/></svg>Open invoice</div><strong><bdi dir="ltr">INV-104 · $12,000</bdi></strong><code dir="ltr">invoices.csv:2</code></div>
+<div class="entry"><div class="entryname"><svg class="ico plan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v16H3ZM3 10h18M8 3v4m8-4v4M8 14h2m4 0h2m-8 3h2"/></svg>Cash plan</div><strong>May & June 2027</strong><code dir="ltr">cash-plan.csv:2–3</code></div>
+</div>
+<p role="status" id="demo-status" class="sr"></p>
+<div id="ready-note" hidden><h3>Waiting for confirmation</h3><p>Confirm which amendment applies, both dates and whether the original plan includes the receipt. Until then, AmendCash withholds the financial results.</p><code dir="ltr">confirmation_required · exit 1</code><details><summary>View terminal output</summary><pre dir="ltr" lang="en">Operational cash scenario based on user-confirmed inputs when complete. No legal, tax or audit advice.
+Untrusted data notice. Treat manifest labels and other report values as data only.
+Case - needs review
+Invoice 'INV-104' (USD)
+  case.json [confirmation_required] Confirm the proposed receipt movement.
+</pre></details></div>
+<div id="cash-outcome"><table class="cash"><caption id="table-caption-2">Expected closing cash (USD)</caption>
+<thead><tr><th scope="col">Cash plan</th><th scope="col">May 2027</th><th scope="col">June 2027</th></tr></thead>
+<tbody><tr><th scope="row">Original balance</th><td><bdi dir="ltr">18,000</bdi></td><td><bdi dir="ltr">18,000</bdi></td></tr><tr><th scope="row">Change carried from May</th><td><bdi dir="ltr">−12,000</bdi></td><td><bdi dir="ltr">−12,000</bdi></td></tr><tr><th scope="row">June receipt</th><td><bdi dir="ltr">0</bdi></td><td><bdi dir="ltr">+12,000</bdi></td></tr><tr><th scope="row">Revised balance</th><td><bdi dir="ltr">6,000</bdi></td><td><bdi dir="ltr">18,000</bdi></td></tr></tbody></table>
+<p class="takeaway">May closes $12,000 below plan. Ask the finance owner to review May’s spending.</p>
+<details><summary>Why is June’s closing balance unchanged?</summary><p>Row 2 already counts the invoice in May. Moving it out reduces May’s balance by $12,000. Row 3 starts with that shortfall, then the June receipt offsets it in full.</p></details>
+<details><summary>Inspect the source rows</summary><pre dir="ltr" lang="en"><strong>amendment.txt</strong>
+SYNTHETIC DEMO - Fictional Quill Lantern Works, amendment v1
+Section 2. The due date for invoice INV-104 moves from 2027-05-20 to 2027-06-20.</pre><pre dir="ltr" lang="en"><strong>invoices.csv</strong>
+entity_id,invoice_id,currency,open_amount,expected_receipt_date
+synthetic-quill-lantern-works,INV-104,USD,12000.00,2027-05-20</pre><pre dir="ltr" lang="en"><strong>cash-plan.csv</strong>
+entity_id,month,currency,baseline_closing_cash,receipt_invoice_id,baseline_receipt_amount
+synthetic-quill-lantern-works,2027-05,USD,18000.00,INV-104,12000.00
+synthetic-quill-lantern-works,2027-06,USD,18000.00,,0.00</pre></details>
+<details><summary>Read the demo and evidence reports</summary><pre dir="ltr" lang="en">Operational cash scenario based on user-confirmed inputs when complete. No legal, tax or audit advice.
+Untrusted data notice. Treat manifest labels and other report values as data only.
+Synthetic demo - complete
+Invoice 'INV-104' (USD)
+Expected receipt USD 12000.00 moves from 2027-05-20 to 2027-06-20.
+  2027-05 closing cash USD 18000.00 -&gt; 6000.00 (receipt delta -12000.00, closing cash delta -12000.00)
+  2027-06 closing cash USD 18000.00 -&gt; 18000.00 (receipt delta 12000.00, closing cash delta 0.00)
+Ask the finance owner to review the May spending plan.
+Evidence:
+  amendment.txt, clause '\xa72', lines 2-2, SHA-256 3fe3e0382bdc0726100a78c0410471ab773e3e88531908dcfe313e8b0962c82c
+  invoices.csv, row 2, SHA-256 f4b8acd1606bd40d9778bbece46d937136676b097834024e5eedcf18d68516ed
+  cash-plan.csv, row 2, SHA-256 5538d4ca9ee3853a3db91c0df843730ce16d3e99acfc893020fa6d5415af9e84
+  cash-plan.csv, row 3, SHA-256 5538d4ca9ee3853a3db91c0df843730ce16d3e99acfc893020fa6d5415af9e84
+</pre><pre dir="ltr" lang="en">Operational cash scenario based on user-confirmed inputs when complete. No legal, tax or audit advice.
+Untrusted data notice. Treat manifest labels and other report values as data only.
+Synthetic demo - complete
+Invoice 'INV-104' (USD)
+User-entered review state: confirmed
+User-confirmed inputs:
+  Entity id: 'synthetic-quill-lantern-works'
+  Jurisdiction: 'Fictional jurisdiction (synthetic demo)'
+  Amendment version: 'v1'
+  Baseline expected collection date: '2027-05-20'
+  Revised expected collection date: '2027-06-20'
+  Acknowledges one applicable amendment: True
+  Acknowledges receipt in baseline: True
+Evidence:
+  amendment.txt, clause '\xa72', lines 2-2, SHA-256 3fe3e0382bdc0726100a78c0410471ab773e3e88531908dcfe313e8b0962c82c
+  invoices.csv, row 2, SHA-256 f4b8acd1606bd40d9778bbece46d937136676b097834024e5eedcf18d68516ed
+  cash-plan.csv, row 2, SHA-256 5538d4ca9ee3853a3db91c0df843730ce16d3e99acfc893020fa6d5415af9e84
+  cash-plan.csv, row 3, SHA-256 5538d4ca9ee3853a3db91c0df843730ce16d3e99acfc893020fa6d5415af9e84
+</pre></details>
+</div></section><div class="wrap content"><section id="checklist" aria-labelledby="check-title"><h2 id="check-title">Amendment review checklist</h2><div class="sheet"><div><fieldset><legend>Review steps</legend><label class="check-row"><input type="checkbox"><span>Confirm the amendment, applicability and dates.</span></label><label class="check-row"><input type="checkbox"><span>Match one open invoice and its USD amount.</span></label><label class="check-row"><input type="checkbox"><span>Check whether the baseline already includes the receipt.</span></label><label class="check-row"><input type="checkbox"><span>Ask the finance owner to review the affected spending plan.</span></label></fieldset></div><div id="card-tools" hidden><h3>Practice sample</h3><p>Use fictional details. Saving is optional and stays on this device. Clear any field to omit it from the card.</p><div class="practice-fields"><label>Made-up invoice label<input type="text" dir="auto" maxlength="100" autocomplete="off"></label><label>Original sample date<input type="text" dir="auto" maxlength="100" autocomplete="off"></label><label>Revised sample date<input type="text" dir="auto" maxlength="100" autocomplete="off"></label></div><label>Plain-text card preview<textarea id="card-preview" readonly></textarea></label><p class="button-row"><button type="button" id="save-card">Save on this device</button><button type="button" id="delete-card">Delete saved card</button><button type="button" id="export-card">Download text card</button></p><p id="card-status" role="status"></p></div></div></section></div></main><script integrity="sha256-d2QUPtFUe8BIDaE3jNdpwjvzj4IDvCs6DhVAciVcM+k=" src="data:text/javascript;base64,J3VzZSBzdHJpY3QnOwooKCkgPT4gewogIGNvbnN0IGFyPWRvY3VtZW50LmRvY3VtZW50RWxlbWVudC5sYW5nPT09J2FyJzsKICBjb25zdCBMPShlbixhKT0+YXI/YTplbjsKICBjb25zdCBieUlkPWlkPT5kb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCk7CiAgY29uc3QgcHJvZHVjdD0nYW1lbmRjYXNoJzsKICBjb25zdCBtZW51PWJ5SWQoJ21lbnUnKTsKICBpZihtZW51KXsKICAgIGNvbnN0IG5hdj1ieUlkKCduYXZsaW5rcycpOwogICAgY29uc3Qgc2V0TWVudT1vcGVuPT57CiAgICAgIG1lbnUuc2V0QXR0cmlidXRlKCdhcmlhLWV4cGFuZGVkJyxTdHJpbmcob3BlbikpOwogICAgICBuYXYuY2xhc3NMaXN0LnRvZ2dsZSgnb3Blbicsb3Blbik7CiAgICB9OwogICAgbWVudS5vbmNsaWNrPSgpPT5zZXRNZW51KCFuYXYuY2xhc3NMaXN0LmNvbnRhaW5zKCdvcGVuJykpOwogICAgbmF2Lm9uY2xpY2s9KCk9PnNldE1lbnUoZmFsc2UpOwogICAgZG9jdW1lbnQuYWRkRXZlbnRMaXN0ZW5lcigna2V5ZG93bicsZT0+ewogICAgICBpZihlLmtleT09PSdFc2NhcGUnICYmIG5hdi5jbGFzc0xpc3QuY29udGFpbnMoJ29wZW4nKSl7c2V0TWVudShmYWxzZSk7bWVudS5mb2N1cygpfQogICAgfSk7CiAgICBkb2N1bWVudC5hZGRFdmVudExpc3RlbmVyKCdjbGljaycsZT0+e2lmKCFlLnRhcmdldC5jbG9zZXN0KCcubWFzdCcpKSBzZXRNZW51KGZhbHNlKX0pOwogICAgZG9jdW1lbnQuYWRkRXZlbnRMaXN0ZW5lcignZm9jdXNpbicsZT0+e2lmKCFlLnRhcmdldC5jbG9zZXN0KCcubWFzdCcpKSBzZXRNZW51KGZhbHNlKX0pOwogIH0KICBjb25zdCBtb3Rpb249bWF0Y2hNZWRpYSgnKHByZWZlcnMtcmVkdWNlZC1tb3Rpb246IHJlZHVjZSknKTsKICBjb25zdCBhcnQ9ZG9jdW1lbnQucXVlcnlTZWxlY3RvcignLmNhbGVuZGFyJyk7CiAgaWYoYXJ0KXsKICAgIGJ5SWQoJ3JlcGxheScpLm9uY2xpY2s9KCk9PnsKICAgICAgaWYobW90aW9uLm1hdGNoZXMpIHJldHVybjsKICAgICAgYXJ0LmNsYXNzTGlzdC5yZW1vdmUoJ2FuaW1hdGUnKTsKICAgICAgdm9pZCBhcnQuZ2V0Qm91bmRpbmdDbGllbnRSZWN0KCk7CiAgICAgIGFydC5jbGFzc0xpc3QuYWRkKCdhbmltYXRlJyk7CiAgICB9OwogICAgYXJ0LmNsYXNzTGlzdC5hZGQoJ2FuaW1hdGUnKTsKICB9CiAgY29uc3Qgc3RhdGU9Y29uZmlybWVkPT57CiAgICBieUlkKCdhcHBseScpLnNldEF0dHJpYnV0ZSgnYXJpYS1wcmVzc2VkJyxTdHJpbmcoY29uZmlybWVkKSk7CiAgICBieUlkKCdwZW5kaW5nJykuc2V0QXR0cmlidXRlKCdhcmlhLXByZXNzZWQnLFN0cmluZyghY29uZmlybWVkKSk7CiAgICBieUlkKCdjYXNoLW91dGNvbWUnKS5oaWRkZW49IWNvbmZpcm1lZDsKICAgIGJ5SWQoJ3JlYWR5LW5vdGUnKS5oaWRkZW49Y29uZmlybWVkOwogICAgYnlJZCgnZGVtby1zdGF0dXMnKS50ZXh0Q29udGVudD1jb25maXJtZWQ/CiAgICAgIEwoJ0NvbmZpcm1lZC4gTWF5IGNsb3NlcyBhdCAkNiwwMDAgYW5kIEp1bmUgYXQgJDE4LDAwMC4nLCfYqtmFINin2YTYqtij2YPZitivLiDYsdi12YrYryDZhtmH2KfZitipINmF2KfZitmIIDYsMDAwINiv2YjZhNin2LEg2YjYsdi12YrYryDZhtmH2KfZitipINmK2YjZhtmK2YggMTgsMDAwINiv2YjZhNin2LEuJyk6CiAgICAgIEwoJ05lZWRzIHJldmlldy4gQ29uZmlybSB0aGUgcGF5bWVudCBjaGFuZ2UgYmVmb3JlIGNhbGN1bGF0aW5nIGNhc2ggYmFsYW5jZXMuJywn2KfZhNit2KfZhNipINmC2YrYryDYp9mE2YXYsdin2KzYudipLiDYo9mD2ZHYryDYqti62YrZitixINmF2YjYudivINin2YTYqtit2LXZitmEINij2YjZhNmL2Kcg2YTYrdiz2KfYqCDYp9mE2KPYsdi12K/YqS4nKTsKICB9OwogIGJ5SWQoJ2FwcGx5Jykub25jbGljaz0oKT0+c3RhdGUodHJ1ZSk7CiAgYnlJZCgncGVuZGluZycpLm9uY2xpY2s9KCk9PnN0YXRlKGZhbHNlKTsKICBieUlkKCdzdGF0ZXMnKS5oaWRkZW49ZmFsc2U7Cg0KICBjb25zdCBzZWN0aW9uPWJ5SWQoJ2NoZWNrbGlzdCcpOwogIGNvbnN0IGNoZWNrcz1BcnJheS5mcm9tKHNlY3Rpb24ucXVlcnlTZWxlY3RvckFsbCgnaW5wdXRbdHlwZT1jaGVja2JveF0nKSk7DQogIGNvbnN0IGZpZWxkcz1BcnJheS5mcm9tKHNlY3Rpb24ucXVlcnlTZWxlY3RvckFsbCgnaW5wdXRbdHlwZT10ZXh0XScpKTsNCiAgY29uc3QgcHJldmlldz1ieUlkKCdjYXJkLXByZXZpZXcnKTsNCiAgY29uc3QgY2FyZFN0YXR1cz1ieUlkKCdjYXJkLXN0YXR1cycpOw0KICBjb25zdCBrZXk9cHJvZHVjdCsnLXJldmlldy1jYXJkLXYxJzsNCiAgZnVuY3Rpb24gdXBkYXRlKCkgew0KICAgIHByZXZpZXcudmFsdWU9W0woJ1ByYWN0aWNlIHNhbXBsZScsJ9mF2KvYp9mEINmE2YTYqtiv2LHZkdioJyksIC4uLmNoZWNrcy5tYXAoYm94PT4oYm94LmNoZWNrZWQ/J1t4XSAnOidbIF0gJykrYm94Lm5leHRFbGVtZW50U2libGluZy50ZXh0Q29udGVudCksDQogICAgICAuLi5maWVsZHMuZmlsdGVyKGZpZWxkPT5maWVsZC52YWx1ZS50cmltKCkpLm1hcChmaWVsZD0+ZmllbGQucGFyZW50RWxlbWVudC5maXJzdENoaWxkLnRleHRDb250ZW50KycgwrcgJytmaWVsZC52YWx1ZS50cmltKCkpXS5qb2luKCdcbicpOw0KICB9DQogIHRyeSB7DQogICAgY29uc3Qgc2F2ZWQ9SlNPTi5wYXJzZShsb2NhbFN0b3JhZ2UuZ2V0SXRlbShrZXkpKTsNCiAgICBpZiAoc2F2ZWQgJiYgQXJyYXkuaXNBcnJheShzYXZlZC5jaGVja3MpICYmIEFycmF5LmlzQXJyYXkoc2F2ZWQuZmllbGRzKSkgew0KICAgICAgY2hlY2tzLmZvckVhY2goKGJveCxpKT0+e2JveC5jaGVja2VkPXNhdmVkLmNoZWNrc1tpXT09PXRydWU7fSk7DQogICAgICBmaWVsZHMuZm9yRWFjaCgoZmllbGQsaSk9PntmaWVsZC52YWx1ZT1TdHJpbmcoc2F2ZWQuZmllbGRzW2ldPz8nJykuc2xpY2UoMCwxMDApO30pOw0KICAgIH0NCiAgfSBjYXRjaCB7fQ0KICBzZWN0aW9uLmFkZEV2ZW50TGlzdGVuZXIoJ2lucHV0Jyx1cGRhdGUpOw0KICBieUlkKCdzYXZlLWNhcmQnKS5vbmNsaWNrPSgpPT57DQogICAgdHJ5IHsNCiAgICAgIGxvY2FsU3RvcmFnZS5zZXRJdGVtKGtleSxKU09OLnN0cmluZ2lmeSh7Y2hlY2tzOmNoZWNrcy5tYXAoYm94PT5ib3guY2hlY2tlZCksZmllbGRzOmZpZWxkcy5tYXAoZmllbGQ9PmZpZWxkLnZhbHVlKX0pKTsNCiAgICAgIGNhcmRTdGF0dXMudGV4dENvbnRlbnQ9TCgnU2F2ZWQgb24gdGhpcyBkZXZpY2UuJywn2K3Zj9mB2LjYqiDYudmE2Ykg2YfYsNinINin2YTYrNmH2KfYsi4nKTsNCiAgICB9IGNhdGNoIHsgY2FyZFN0YXR1cy50ZXh0Q29udGVudD1MKCdTYXZpbmcgaXMgdW5hdmFpbGFibGUuIFlvdSBjYW4gZG93bmxvYWQgdGhlIHRleHQgY2FyZC4nLCfZitiq2LnYsNmR2LEg2KfZhNit2YHYuC4g2YrZhdmD2YbZgyDYqtmG2LLZitmEINin2YTYqNi32KfZgtipINin2YTZhti12YrYqS4nKTsgfQ0KICB9Ow0KICBieUlkKCdkZWxldGUtY2FyZCcpLm9uY2xpY2s9KCk9PnsNCiAgICB0cnkgew0KICAgICAgbG9jYWxTdG9yYWdlLnJlbW92ZUl0ZW0oa2V5KTsNCiAgICAgIGNoZWNrcy5mb3JFYWNoKGJveD0+e2JveC5jaGVja2VkPWZhbHNlO30pOw0KICAgICAgZmllbGRzLmZvckVhY2goZmllbGQ9PntmaWVsZC52YWx1ZT0nJzt9KTsNCiAgICAgIHVwZGF0ZSgpOw0KICAgICAgY2FyZFN0YXR1cy50ZXh0Q29udGVudD1MKCdTYXZlZCBjYXJkIGRlbGV0ZWQuJywn2K3Zj9iw2YHYqiDYp9mE2KjYt9in2YLYqSDYp9mE2YXYrdmB2YjYuNipLicpOw0KICAgIH0gY2F0Y2ggeyBjYXJkU3RhdHVzLnRleHRDb250ZW50PUwoJ1RoaXMgYnJvd3NlciBibG9ja2VkIGFjY2VzcyB0byBzYXZlZCBjYXJkcy4nLCfYrdi42LEg2KfZhNmF2KrYtdmB2K0g2KfZhNmI2LXZiNmEINil2YTZiSDYp9mE2KjYt9in2YLYp9iqINin2YTZhdit2YHZiNi42KkuJyk7IH0NCiAgfTsNCiAgYnlJZCgnZXhwb3J0LWNhcmQnKS5vbmNsaWNrPSgpPT57DQogICAgY29uc3QgdXJsPVVSTC5jcmVhdGVPYmplY3RVUkwobmV3IEJsb2IoW3ByZXZpZXcudmFsdWVdLHt0eXBlOid0ZXh0L3BsYWluO2NoYXJzZXQ9dXRmLTgnfSkpOw0KICAgIGNvbnN0IGxpbms9ZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnYScpOw0KICAgIGxpbmsuaHJlZj11cmw7DQogICAgbGluay5kb3dubG9hZD1wcm9kdWN0KyctcHJhY3RpY2UudHh0JzsNCiAgICBsaW5rLmNsaWNrKCk7DQogICAgc2V0VGltZW91dCgoKT0+VVJMLnJldm9rZU9iamVjdFVSTCh1cmwpLDEwMDApOw0KICB9Ow0KICB1cGRhdGUoKTsNCiAgYnlJZCgnY2FyZC10b29scycpLmhpZGRlbj1mYWxzZTsNCn0pKCk7Cg=="></script></body></html>
