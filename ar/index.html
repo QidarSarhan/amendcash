@@ -66,7 +66,7 @@
 #blue-ocean dd { margin:0 0 .5rem; }
 #blue-ocean .bo-accent { box-shadow:inset 0 -2px var(--accent,currentColor); }
 </style>
-<h2 id="blue-ocean-title"><span class="bo-accent">بوابات الأدلة للعمل بمساعدة الذكاء الاصطناعي</span></h2>
+<h2 id="blue-ocean-title"><span class="bo-accent">نقاط فحص الأدلة في العمل بمساعدة الذكاء الاصطناعي</span></h2>
 <p>قبل تغيير خطة الإنفاق، يتتبّع AmendCash أثر تعديل مؤكّد لشروط الدفع على فاتورة مفتوحة واحدة والنقد الشهري المتوقّع بالدولار الأمريكي. يسجّل تقرير الأدلة حالة المراجعة ومواضع البيانات في المصادر وبصمة رقمية. الحالات غير المؤكّدة التي تتطلّب مراجعة لا تُنتج نتائج مالية.</p>
 <h3>الإجراءات الأربعة</h3>
 <div class="bo-grid">
@@ -108,7 +108,7 @@
 <p>الفرق التي تحتاج إلى تنفيذ المدفوعات، أو تسوية دفاتر الحسابات، أو التنبّؤ عبر عدة فواتير أو عملات، أو مشورة قانونية أو ضريبية أو تدقيقية.</p>
 </section>
 
-<section id="faq" class="v5-panel"><h2>أسئلة شائعة</h2><details><summary>من يحدد التعديل الساري؟</summary><p>مسؤول الحالة يؤكد سريان التعديل والمواعيد وإدراج التحصيل في الخطة الأصلية. يُستخدم المقتطف كدليل للرجوع إليه.</p></details><details><summary>هل يقرأ ملفات PDF أو يسجل القيود؟</summary><p>تُجهّز المدخلات يدويًا. استخراج البيانات من PDF والترحيل والتسوية والمشورة القانونية أو الضريبية أو التدقيقية خارج نطاقه.</p></details></section><section id="use" class="guide">
+<section id="faq" class="v5-panel"><h2>أسئلة شائعة</h2><details><summary>من يحدد التعديل الساري؟</summary><p>مسؤول الحالة يؤكد سريان التعديل والمواعيد وأن الخطة الأصلية تتضمّن التحصيل. يُستخدم المقتطف كدليل للرجوع إليه.</p></details><details><summary>هل يقرأ ملفات PDF أو يسجل القيود؟</summary><p>تُجهّز المدخلات يدويًا. استخراج البيانات من PDF والترحيل والتسوية والمشورة القانونية أو الضريبية أو التدقيقية خارج نطاقه.</p></details></section><section id="use" class="guide">
       <h2>شغّل العرض التجريبي</h2>
       <div>
         <p>من المجلد الجذر للمستودع، استخدم <bdi lang="en">Python 3.8+</bdi> مع المكتبة القياسية. على <bdi lang="en">Windows</bdi>، استخدم <bdi><code>py -3 -I</code></bdi> بدلًا من <bdi><code>python3 -I</code></bdi>.</p>
@@ -116,19 +116,19 @@
 python3 -I skills/amendcash/scripts/amendcash.py evidence --demo</code></pre>
         <ol class="workflow">
           <li><strong>أكّد الشروط.</strong> سجّل التعديل الساري ومواعيد التحصيل المتوقعة.</li>
-          <li><strong>طابق الفاتورة.</strong> تحقّق من الفاتورة المعنية ومن إدراجها في الخطة الأساسية.</li>
+          <li><strong>طابق الفاتورة.</strong> تحقّق من الفاتورة المعنية ومن وجودها في الخطة الأساسية.</li>
           <li><strong>راجع النقد الشهري.</strong> راجع السيناريو والمواضع المشار إليها في المصادر.</li>
         </ol>
-        <p>في بيئة مضيفة فُعّلت فيها المهارة، استدعِ <bdi><code>$amendcash</code></bdi> صراحةً لتجربة العرض أو الحصول على تعليمات الحالات الخاصة. شغّل الحالات الخاصة بنفسك في الطرفية وحدّد ما تريد مشاركته.</p>
+        <p>في تطبيق فُعّلت فيه المهارة، استدعِ <bdi><code>$amendcash</code></bdi> صراحةً لتجربة العرض أو الحصول على تعليمات الحالات الخاصة. شغّل الحالات الخاصة بنفسك في الطرفية وحدّد ما تريد مشاركته.</p>
       </div>
     </section><section id="limits" class="guide">
       <h2>النطاق والحدود</h2>
       <div>
         <p>يقتصر كل ملف حالة على كيان واحد وتغيير موعد تحصيل فاتورة مفتوحة واحدة. العملة هي الدولار الأمريكي. لا يقدّم المنتج مشورة قانونية أو ضريبية أو متعلقة بالتدقيق.</p>
-        <p>التوافق مع بيئة التشغيل والمنصات غير مثبت <strong><bdi lang="en">UNPROVEN</bdi></strong>. التشغيل بعد التثبيت والمدة اللازمة لإتمام العرض غير مثبتين <strong><bdi lang="en">UNPROVEN</bdi></strong>. التوافق مع البيئة المضيفة وتثبيت المهارة واكتشافها أمور غير مثبتة <strong><bdi lang="en">UNPROVEN</bdi></strong>.</p>
+        <p>التوافق مع بيئة التشغيل والمنصات غير مثبت <strong><bdi lang="en">UNPROVEN</bdi></strong>. التشغيل بعد التثبيت والمدة اللازمة لإتمام العرض غير مثبتين <strong><bdi lang="en">UNPROVEN</bdi></strong>. التوافق مع التطبيق المضيف وتثبيت المهارة واكتشافها أمور غير مثبتة <strong><bdi lang="en">UNPROVEN</bdi></strong>.</p>
         
       </div>
-    </section><section id="play"><h2>عبر حدّ الشهر</h2><p>انقل موعد التحصيل وطابق النقد عند الإقفال في ثلاث حالات افتراضية. يمكنك التدرّب بلا مؤقّت.</p><a class="button" href="play/index.html">افتح اللعبة</a></section></main><footer class="mk-footer wrap"><p>OmniMesh · بوابات أدلة قابلة للتحقّق للأعمال الهندسية بمساعدة الذكاء الاصطناعي</p><p><a href="../license.txt">ترخيص Apache-2.0</a> · مستودع المشروع: QidarSarhan/amendcash · الإصدار v0.1.0 · <a href="../index.html" hreflang="en">English</a></p></footer><script>(function runScene() {
+    </section><section id="play"><h2>عبر حدّ الشهر</h2><p>انقل موعد التحصيل وطابق النقد عند الإقفال في ثلاث حالات افتراضية. يمكنك التدرّب بلا مؤقّت.</p><a class="button" href="play/index.html">افتح اللعبة</a></section></main><footer class="mk-footer wrap"><p>OmniMesh · نقاط فحص بأدلة قابلة للتحقّق في الأعمال الهندسية بمساعدة الذكاء الاصطناعي</p><p><a href="../license.txt">ترخيص Apache-2.0</a> · مستودع المشروع: QidarSarhan/amendcash · الإصدار v0.1.0 · <a href="../index.html" hreflang="en">English</a></p></footer><script>(function runScene() {
   const scene = document.querySelector('.scene');
   if (!scene || !('IntersectionObserver' in window)) return;
   const replay = scene.querySelector('.replay');
@@ -172,7 +172,7 @@ python3 -I skills/amendcash/scripts/amendcash.py evidence --demo</code></pre>
     byId('pending').onclick=()=>{
       cash.hidden=true;
       byId('ready-note').hidden=true;
-      status.textContent=L('Needs review. Confirm applicability, dates and baseline inclusion before showing financial results.','تحتاج الحالة إلى مراجعة. أكّد انطباق التعديل والتواريخ وإدراج التحصيل في الأساس قبل عرض النتائج المالية.');
+      status.textContent=L('Needs review. Confirm applicability, dates and baseline inclusion before showing financial results.','تحتاج الحالة إلى مراجعة. أكّد انطباق التعديل والتواريخ ووجود التحصيل في الخطة الأساسية قبل عرض النتائج المالية.');
     };
   }
   if (release) {
